@@ -3,7 +3,7 @@
 # Open Questions & Decisions Log
 
 **Project:** Ejaab (ejaab.app): Global Muslim Matrimonial Platform
-**Last updated:** 2026-12-25 · after requirements review (DEC-173 to DEC-191)
+**Last updated:** 2026-12-25 · after requirements review (DEC-173 to DEC-192)
 
 Legend:
 - **Confirmed**: approved by the product owner. Changes require explicit discussion.
@@ -145,6 +145,7 @@ The Dependencies column records links at the time of each decision; some questio
 | DEC-184 | Compatibility tables | The tables in `MATCHMAKING_REQUIREMENTS.md` §8 are approved. *Separate home* with *With partner's family* is Worth discussing only when neither person made living arrangement Mandatory; otherwise it is a Conflict. For all other fields, Worth discussing still passes a Mandatory preference (DEC-039) | Undecided people are not ruled out; living arrangement is firmer | DEC-021, DEC-039 | Review 2026-12-25 |
 | DEC-185 | Flexibility principle | The app must be easy to use and leave room for the compromises real families make. (1) A filled-in preference starts as Preferred. (2) Setting Mandatory shows its rough effect on matches. (3) A separate **Close matches** section shows people who miss exactly one of the viewer's own Mandatory preferences; the other person's are always respected. (4) At most 5 Mandatory preferences (admin-configurable) | Too many strict filters lead to empty results and a poor experience | DEC-006, DEC-008, DEC-100 | Review 2026-12-25 |
 | DEC-190 | Engineering standards | Turaco rules reused with three fixes: (1) absolute `@/` imports only, enforced by ESLint; (2) web and admin call the Go API through tRPC routes on the Next.js server, as in the owner's CaseInvestigation project; (3) the simplest implementation in every repository, reusable without added complexity. See `ENGINEERING_STANDARDS.md` | Owner findings from Turaco | DEC-138, DEC-157, DEC-161 | Review 2026-12-25 |
+| DEC-192 | Mandatory skills | Every project has mandatory Claude skills: `write-spec`, `tdd`, `diagnosing-bugs` and `finish-slice`, plus project ones (`new-endpoint` and `new-migration` for the API; `call-api` and `build-screen` for the apps). `tdd` and `diagnosing-bugs` are adapted from mattpocock/skills (MIT). Masters are in `ejaab-requirements/skills` | Same way of working in every parallel session | DEC-157, DEC-190 | Review 2026-12-25 |
 
 ---
 
