@@ -6,12 +6,13 @@ One-time setup, before the first slice. No spec is needed for this.
 
 The tool may refuse a folder that already has files, so create it in a temporary folder and move it in:
 
-1. In `projects/`, run: `bunx create-next-app@latest ejaab-admin-new --ts --app --src-dir --tailwind --eslint --import-alias "@/*" --use-bun`
+1. In `projects/`, run: `bunx create-t3-app@latest ejaab-admin-new --CI --appRouter --trpc --tailwind --eslint --import-alias "@/" --noGit`. No database or login option: the Go API handles both.
 2. Move everything into `ejaab-admin` **except** `.git`, `node_modules`, `AGENTS.md` and `CLAUDE.md`. Keep the ones already in `ejaab-admin`.
 3. Delete the temporary folder, then run `bun install` in `ejaab-admin`.
 
 ## 2. Configure
 
+- Next.js: T3 installs version 15, so upgrade to the latest with `bunx @next/codemod@latest upgrade` while the project is still empty.
 - `tsconfig.json`: strict mode, and `@/*` pointing to `./src/*`.
 - ESLint: the relative-import rule from `docs/STANDARDS.md` §2, plus `no-nested-ternary`. Change the starter files to match.
 - Prettier, Vitest with Testing Library, and shadcn/ui.
@@ -22,7 +23,7 @@ The tool may refuse a folder that already has files, so create it in a temporary
 
 ## 3. tRPC to Go API
 
-Set up the files listed in `docs/STANDARDS.md` §3, with one router, `health`, that calls `GET /health`. Show the result on the start page, so the whole path is proven.
+T3 already creates the files listed in `docs/STANDARDS.md` §3. Replace its sample `post` router and page with one router, `health`, that calls `GET /health`. Show the result on the start page, so the whole path is proven.
 
 ## 4. Hosting check
 
