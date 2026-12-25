@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Phase | B. Trusted profiles |
+| Phase | P1: Mobile MVP, marketing site and admin |
 | Previous milestone here | M1 |
 | Read | In `docs/requirements/`: `ADMIN_DASHBOARD` §3.8; `PROFILE_REQUIREMENTS` §3.0 and §4 |
 

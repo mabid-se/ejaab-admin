@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Phase | C. Meeting and talking |
+| Phase | P1: Mobile MVP, marketing site and admin |
 | Previous milestone here | M3 |
 | Read | In `docs/requirements/`: `CHAT_AND_MODERATION` §2, §3 |
 
