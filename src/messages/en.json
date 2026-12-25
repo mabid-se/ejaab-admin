@@ -1,0 +1,10 @@
+{
+  "appName": "Ejaab Admin",
+  "home": {
+    "apiStatus": "API status",
+    "checking": "Checking…"
+  },
+  "errors": {
+    "apiUnavailable": "The API is not available. Please try again."
+  }
+}
