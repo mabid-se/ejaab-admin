@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Phase | B. Trusted profiles |
+| Phase | P1: Mobile MVP, marketing site and admin |
 | Previous milestone here | M2 |
 | Read | In `docs/requirements/`: `IDENTITY_VERIFICATION`; `ADMIN_DASHBOARD` §3.2, §3.3; `PROFILE_REQUIREMENTS` §4, §4a |
 
@@ -11,7 +11,7 @@
 ## Slices in build order
 
 **1. Identity queue**
-- S3.1.2 Verification Officer queue in admin: compare, approve, reject with reason. _(needs `ejaab-api`)_ [F3.1: DEC-096, DEC-097]
+- S3.1.2 Verification Officer queue in admin: compare, approve, reject with reason; save a fingerprint of the ID number for bans (DEC-080). _(needs `ejaab-api`)_ [F3.1: DEC-096, DEC-097]
 - S3.3.1 Representative ID verification before invitations, chat or seeing full profiles (DEC-179). _(needs `ejaab-api`; also in `ejaab-mobile`)_ [F3.3: DEC-049]
 
 **2. Profile queue**
@@ -21,6 +21,10 @@
 
 **3. Re-verification**
 - S3.4.2 Pending-change handling; old verified data stays live. _(needs `ejaab-api`; also in `ejaab-mobile`)_ [F3.4: DEC-098, DEC-123]
+
+**4. Admin overview**
+- S3.6.1 Admin home page with queue counts; reports and appeals are added in M7. _(needs `ejaab-api`)_ [F3.6: DEC-103]
+- S3.6.2 User and representative lookup. _(needs `ejaab-api`)_ [F3.6: DEC-103]
 
 ## Main rules
 
@@ -33,4 +37,4 @@
 
 ## Acceptance criteria
 
-AC-IDV-001 to 003; AC-PRF-010, 014; the ID-document part of AC-PRV-005.
+AC-ADM-001; AC-IDV-001 to 003; AC-PRF-010, 014; the ID-document part of AC-PRV-005.

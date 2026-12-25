@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Phase | D. Safe and live |
+| Phase | P1: Mobile MVP, marketing site and admin |
 | Previous milestone here | M6 |
 | Read | In `docs/requirements/`: `CHAT_AND_MODERATION` §7; `ADMIN_DASHBOARD` §2, §3.4 to §3.6; `SECURITY_AND_COMPLIANCE` §2, §3 |
 
@@ -15,6 +15,7 @@
 - S7.2.2 Enforcement ladder: warning, restriction, suspension, ban. _(needs `ejaab-api`; also in `ejaab-mobile`)_ [F7.2: DEC-079]
 - S7.2.3 Appeals reviewed by a different moderator. _(needs `ejaab-api`; also in `ejaab-mobile`)_ [F7.2: DEC-079]
 - S7.2.4 Sensitive sect reports: Senior Moderators only, no automatic action (DEC-071). _(needs `ejaab-api`)_ [F7.2: DEC-079]
+- S7.2.5 View one user's activity on an open case, logged (DEC-126). _(needs `ejaab-api`)_ [F7.2: DEC-079]
 
 **2. Restricted data**
 - S7.4.4 Restricted safety-record archive, opened with a ticket by Senior Moderator or above; no Support access (DEC-178). _(needs `ejaab-api`)_ [F7.4: DEC-076, DEC-080, DEC-124]
@@ -32,8 +33,3 @@
 ## Acceptance criteria
 
 AC-ADM-002, 003; AC-SEC-004, 006; AC-PRV-005.
-
-## Open points
-
-- **User lookup** (`ADMIN_DASHBOARD` §3.6, AC-ADM-001) has no slice.
-- **Viewing one user's activity** on an open case (§2, DEC-126) has no slice.
