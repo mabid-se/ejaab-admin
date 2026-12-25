@@ -1,0 +1,36 @@
+# M3: Verification and Approval
+
+| | |
+|---|---|
+| Phase | B. Trusted profiles |
+| Previous milestone here | M2 |
+| Read | In `docs/requirements/`: `IDENTITY_VERIFICATION`; `ADMIN_DASHBOARD` §3.2, §3.3; `PROFILE_REQUIREMENTS` §4, §4a |
+
+**Goal:** a profile goes from submission to discoverable through both admin queues.
+
+## Slices in build order
+
+**1. Identity queue**
+- S3.1.2 Verification Officer queue in admin: compare, approve, reject with reason. _(needs `ejaab-api`)_ [F3.1: DEC-096, DEC-097]
+- S3.3.1 Representative ID verification before invitations, chat or seeing full profiles (DEC-179). _(needs `ejaab-api`; also in `ejaab-mobile`)_ [F3.3: DEC-049]
+
+**2. Profile queue**
+- S3.2.1 Profile approval queue: photo-face check, free-text rules, policy checks. _(needs `ejaab-api`)_ [F3.2: DEC-011, DEC-073, DEC-120]
+- S3.2.2 Approve / reject with reason; profile becomes discoverable only when both verification and approval pass. _(needs `ejaab-api`)_ [F3.2: DEC-011, DEC-073, DEC-120]
+- S3.2.4 Automatic checks on photo and free-text edits after approval; suspicious edits wait for a moderator (DEC-177). _(needs `ejaab-api`)_ [F3.2: DEC-011, DEC-073, DEC-120]
+
+**3. Re-verification**
+- S3.4.2 Pending-change handling; old verified data stays live. _(needs `ejaab-api`; also in `ejaab-mobile`)_ [F3.4: DEC-098, DEC-123]
+
+## Main rules
+
+- Only Super Admin, Admin and Verification Officer can open ID documents. Every view is logged.
+- A rejection always needs a reason.
+- Identity verification and profile approval are separate steps.
+- Edits held by automatic checks and re-verification requests are marked separately.
+- Reject partner demands about caste or complexion. Allow neutral family background.
+- ID images use short-lived links from the API and are never stored in the browser.
+
+## Acceptance criteria
+
+AC-IDV-001 to 003; AC-PRF-010, 014; the ID-document part of AC-PRV-005.
