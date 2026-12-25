@@ -6,8 +6,8 @@ One-time setup, before the first slice. No spec is needed for this.
 
 The tool may refuse a folder that already has files, so create it in a temporary folder and move it in:
 
-1. In `projects/`, run: `bunx create-t3-app@latest ejaab-admin-new --CI --appRouter --trpc --tailwind --eslint --import-alias "@/" --noGit`. No database or login option: the Go API handles both.
-2. Move everything into `ejaab-admin` **except** `.git`, `node_modules`, `AGENTS.md` and `CLAUDE.md`. Keep the ones already in `ejaab-admin`.
+1. In `projects/`, run: `bunx create-t3-app@latest ejaab-admin-new --CI --appRouter --trpc --tailwind --eslint --noGit`. No database or login option: the Go API handles both. Don't add `--import-alias`: it crashes version 7.40.0. Replace `~/` with `@/` in `src` and `tsconfig.json` instead.
+2. Move everything into `ejaab-admin` **except** `.git`, `.env`, `node_modules`, `AGENTS.md` and `CLAUDE.md`. Keep the ones already in `ejaab-admin`.
 3. Delete the temporary folder, then run `bun install` in `ejaab-admin`.
 
 ## 2. Configure

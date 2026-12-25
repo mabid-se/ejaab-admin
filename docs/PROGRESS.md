@@ -4,15 +4,14 @@ Update this file at the end of every slice.
 
 ## Done
 
-Nothing yet.
+- **Setup:** project created with T3, checks and CI configured, `health` router proven against the Go API
 
 ## Next
 
 These need nothing from the API beyond `/health`, so they can start now:
 
-1. **Setup:** follow `docs/SETUP.md`
-2. **S1.1.2** Dashboard shell with navigation
-3. **S1.1.4** Translation files and right-to-left-ready layout
+1. **S1.1.2** Dashboard shell with navigation
+2. **S1.1.4** Translation files and right-to-left-ready layout
 
 ## Waiting
 

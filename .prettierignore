@@ -1,0 +1,8 @@
+.claude
+.next
+docs
+AGENTS.md
+CLAUDE.md
+bun.lock
+next-env.d.ts
+src/types/api.ts
