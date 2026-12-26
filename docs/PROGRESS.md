@@ -15,4 +15,4 @@ These need nothing from the API beyond `/health`, so they can start now:
 
 ## Waiting
 
-- **S1.4.1** Admin login: waits for its endpoints in `openapi.yaml`
+- **S1.4.1** Admin login: its endpoints are now in `openapi.yaml`, and so is logout (`POST /api/v1/admin/auth/logout`), so it can start after S1.1.2 and S1.1.4
