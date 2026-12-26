@@ -11,17 +11,17 @@
 ## Slices in build order
 
 **1. Start now (no API needed)**
-- S1.1.2 Admin dashboard shell with navigation. [F1.1]
-- S1.1.4 Translation files for all text and right-to-left-ready layout (DEC-125). _(also in `ejaab-mobile`, `ejaab-web`)_ [F1.1]
+- M1-02 Admin dashboard shell: Admin dashboard shell with navigation. [F1.1]
+- M1-04 Translation files: Translation files for all text and right-to-left-ready layout (DEC-125). _(also in `ejaab-mobile`, `ejaab-web`)_ [F1.1]
 
 **2. Access**
-- S1.4.1 Admin login with mandatory two-step login and rate limiting (NFR-036). _(needs `ejaab-api`)_ [F1.4: DEC-103, DEC-105]
-- S1.4.2 Role-based access: six admin roles and their permissions. _(needs `ejaab-api`)_ [F1.4: DEC-103, DEC-105]
-- S1.4.4 Admin users: Super Admin adds, removes and changes roles. _(needs `ejaab-api`)_ [F1.4: DEC-103, DEC-105]
-- S1.4.3 Audit log for all admin actions. _(needs `ejaab-api`)_ [F1.4: DEC-103, DEC-105]
+- M1-13 Admin two-step login: Admin login with mandatory two-step login and rate limiting (NFR-036). _(needs `ejaab-api`)_ [F1.4: DEC-103, DEC-105]
+- M1-14 Admin roles: Role-based access: six admin roles and their permissions. _(needs `ejaab-api`)_ [F1.4: DEC-103, DEC-105]
+- M1-16 Admin users: Super Admin adds, removes and changes roles. _(needs `ejaab-api`)_ [F1.4: DEC-103, DEC-105]
+- M1-15 Audit log: Audit log for all admin actions. _(needs `ejaab-api`)_ [F1.4: DEC-103, DEC-105]
 
 **3. Settings**
-- S1.5.2 Settings screen in admin, with audit logging of changes. _(needs `ejaab-api`)_ [F1.5]
+- M1-18 Settings screen: Settings screen in admin, with audit logging of changes. _(needs `ejaab-api`)_ [F1.5]
 
 ## Main rules
 
@@ -37,4 +37,4 @@ AC-ADM-004, AC-ADM-005.
 
 ## Owner needs to provide
 
-- Admin roles for the first real staff members: S1.4.2
+- Admin roles for the first real staff members: M1-14

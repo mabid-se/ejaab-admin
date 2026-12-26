@@ -10,9 +10,9 @@ Update this file at the end of every slice.
 
 These need nothing from the API beyond `/health`, so they can start now:
 
-1. **S1.1.2** Dashboard shell with navigation
-2. **S1.1.4** Translation files and right-to-left-ready layout
+1. **M1-02** Dashboard shell with navigation
+2. **M1-04** Translation files and right-to-left-ready layout
 
 ## Waiting
 
-- **S1.4.1** Admin login: its endpoints are now in `openapi.yaml`, and so is logout (`POST /api/v1/admin/auth/logout`), so it can start after S1.1.2 and S1.1.4
+- **M1-13** Admin login: its endpoints are now in `openapi.yaml`, and so is logout (`POST /api/v1/admin/auth/logout`), so it can start after M1-02 and M1-04

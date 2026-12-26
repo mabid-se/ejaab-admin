@@ -11,8 +11,8 @@
 ## Slices in build order
 
 **1. Open the market**
-- S16.2.1 Accepted ID documents for the country (DEC-097). _(needs `ejaab-api`; also in `ejaab-mobile`)_ [F16.2: DEC-174]
-- S16.2.3 Add the country to the open-markets setting. [F16.2: DEC-174]
+- M16-03 Accepted ID documents: Accepted ID documents for the country (DEC-097). _(needs `ejaab-api`; also in `ejaab-mobile`)_ [F16.2: DEC-174]
+- M16-05 Open the country: Add the country to the open-markets setting. [F16.2: DEC-174]
 
 ## Main rules
 
@@ -26,4 +26,4 @@ AC-PRF-016 with the new country, AC-IDV-002, AC-IDV-003.
 
 ## Owner needs to provide
 
-- Legal check of the market (S16.1.1)
+- Legal check of the market (M16-01)

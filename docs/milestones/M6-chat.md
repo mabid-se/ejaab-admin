@@ -11,7 +11,7 @@
 ## Slices in build order
 
 **1. Image review**
-- S6.2.1 Image upload to temporary storage; automated moderation with the image model from S3.2.3; deliver, reject or send to review. _(needs `ejaab-api`; also in `ejaab-mobile`)_ [F6.2: DEC-018]
+- M6-06 Chat images: Image upload to temporary storage; automated moderation with the image model from M3-06; deliver, reject or send to review. _(needs `ejaab-api`; also in `ejaab-mobile`)_ [F6.2: DEC-018]
 
 ## Main rules
 

@@ -11,20 +11,20 @@
 ## Slices in build order
 
 **1. Identity queue**
-- S3.1.2 Verification Officer queue in admin: compare, approve, reject with reason; save a fingerprint of the ID number for bans (DEC-080). _(needs `ejaab-api`)_ [F3.1: DEC-096, DEC-097]
-- S3.3.1 Representative ID verification before invitations, chat or seeing full profiles (DEC-179). _(needs `ejaab-api`; also in `ejaab-mobile`)_ [F3.3: DEC-049]
+- M3-02 Verification queue: Verification Officer queue in admin: compare, approve, reject with reason; save a fingerprint of the ID number for bans (DEC-080). _(needs `ejaab-api`)_ [F3.1: DEC-096, DEC-097]
+- M3-08 Representative ID verification: Representative ID verification before invitations, chat or seeing full profiles (DEC-179). _(needs `ejaab-api`; also in `ejaab-mobile`)_ [F3.3: DEC-049]
 
 **2. Profile queue**
-- S3.2.1 Profile approval queue: photo-face check, free-text rules, policy checks. _(needs `ejaab-api`)_ [F3.2: DEC-011, DEC-073, DEC-120]
-- S3.2.2 Approve / reject with reason; profile becomes discoverable only when both verification and approval pass. _(needs `ejaab-api`)_ [F3.2: DEC-011, DEC-073, DEC-120]
-- S3.2.4 Automatic checks on photo and free-text edits after approval; suspicious edits wait for a moderator (DEC-177). _(needs `ejaab-api`)_ [F3.2: DEC-011, DEC-073, DEC-120]
+- M3-04 Profile approval queue: photo-face check, free-text rules, policy checks. _(needs `ejaab-api`)_ [F3.2: DEC-011, DEC-073, DEC-120]
+- M3-05 Approve or reject profile: Approve / reject with reason; profile becomes discoverable only when both verification and approval pass. _(needs `ejaab-api`)_ [F3.2: DEC-011, DEC-073, DEC-120]
+- M3-07 Automatic edit checks: Automatic checks on photo and free-text edits after approval; suspicious edits wait for a moderator (DEC-177). _(needs `ejaab-api`)_ [F3.2: DEC-011, DEC-073, DEC-120]
 
 **3. Re-verification**
-- S3.4.2 Pending-change handling; old verified data stays live. _(needs `ejaab-api`; also in `ejaab-mobile`)_ [F3.4: DEC-098, DEC-123]
+- M3-10 Pending profile changes: Pending-change handling; old verified data stays live. _(needs `ejaab-api`; also in `ejaab-mobile`)_ [F3.4: DEC-098, DEC-123]
 
 **4. Admin overview**
-- S3.6.1 Admin home page with queue counts; reports and appeals are added in M7. _(needs `ejaab-api`)_ [F3.6: DEC-103]
-- S3.6.2 User and representative lookup. _(needs `ejaab-api`)_ [F3.6: DEC-103]
+- M3-13 Admin home page: Admin home page with queue counts; reports and appeals are added in M7. _(needs `ejaab-api`)_ [F3.6: DEC-103]
+- M3-14 User lookup: User and representative lookup. _(needs `ejaab-api`)_ [F3.6: DEC-103]
 
 ## Main rules
 

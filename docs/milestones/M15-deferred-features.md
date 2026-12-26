@@ -11,7 +11,7 @@
 ## Slices in build order
 
 **1. Analytics dashboards**
-- S15.2.1 Admin dashboards with anonymous totals, including the success metrics (DEC-130). _(needs `ejaab-api`)_ [F15.2: DEC-126]
+- M15-03 Analytics dashboards: Admin dashboards with anonymous totals, including the success metrics (DEC-130). _(needs `ejaab-api`)_ [F15.2: DEC-126]
 
 ## Main rules
 

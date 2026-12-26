@@ -78,6 +78,206 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/auth/refresh": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Get a new access token
+         * @description Needs only the refresh token. The refresh token stays the same and lasts 90 days again. When another endpoint answers 401, refresh once and repeat the request.
+         */
+        post: operations["refreshAccessToken"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/logout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Log out on this device
+         * @description Needs only the refresh token, so it also works when the access token has expired. Other devices stay logged in. The app must delete both tokens, because the access token works until its 15 minutes end.
+         */
+        post: operations["logout"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/account": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read your own account
+         * @description For logged-in users. Call it after login: when "type" is null, ask the user whether they are a candidate or a representative. When "type" is candidate and "candidate" is null, ask for gender and date of birth. When "country" is null, ask which country they live in.
+         */
+        get: operations["getAccount"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/account/type": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Choose candidate or representative
+         * @description For logged-in users. A candidate is the person the profile is about. A representative helps someone else, such as a father for his son. The user can still change a wrong choice, until they have saved their gender and date of birth as a candidate.
+         */
+        put: operations["setAccountType"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/account/country": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Save the country you live in
+         * @description For logged-in users, candidates and representatives. Only countries where Ejaab is open are accepted. Any other country is refused with a 400 on "country", and nothing is saved. Sending it again replaces the old country.
+         */
+        put: operations["setAccountCountry"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/account/candidate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Save your own gender and date of birth
+         * @description For logged-in users whose type is candidate. Sending it again replaces the old details. Under 18 is refused with a 400 on "dateOfBirth", nothing is saved, and the user can send a corrected date.
+         */
+        put: operations["setCandidateDetails"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/auth/email-code": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Admin login, step 1. Email a 6-digit login code
+         * @description Public. The answer is the same whether or not the email belongs to an admin, but only an admin gets an email. A new code replaces the older one.
+         */
+        post: operations["requestAdminEmailCode"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/auth/email-code/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Admin login, step 1. Enter the emailed code
+         * @description Public. Gives no access yet: the login token only opens step 2, and works for 10 minutes. After 5 wrong codes the admin must ask for a new code.
+         */
+        post: operations["verifyAdminEmailCode"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/auth/authenticator/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Admin login, step 2. Enter the code from the authenticator app
+         * @description Public, but needs the login token from step 1. The first right code also saves the setup. After 5 wrong codes the admin must start again.
+         */
+        post: operations["verifyAdminAuthenticator"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/auth/logout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Log out of the admin dashboard
+         * @description Deletes this admin token. The admin's other logins stay.
+         */
+        post: operations["adminLogout"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -116,6 +316,22 @@ export interface components {
                 "application/json": components["schemas"]["Error"];
             };
         };
+        /** @description The access token is missing, expired or wrong, or the account is deleted. Refresh once and repeat the request */
+        NotLoggedIn: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                /**
+                 * @example {
+                 *       "statusCode": 401,
+                 *       "message": "Please log in again.",
+                 *       "errors": []
+                 *     }
+                 */
+                "application/json": components["schemas"]["Error"];
+            };
+        };
         /** @description Something went wrong on the server */
         ServerError: {
             headers: {
@@ -126,6 +342,40 @@ export interface components {
                  * @example {
                  *       "statusCode": 500,
                  *       "message": "Something went wrong. Please try again.",
+                 *       "errors": []
+                 *     }
+                 */
+                "application/json": components["schemas"]["Error"];
+            };
+        };
+        /** @description Too many codes requested. No email was sent */
+        TooManyRequests: {
+            headers: {
+                /** @description How many seconds to wait before trying again */
+                "Retry-After": number;
+                [name: string]: unknown;
+            };
+            content: {
+                /**
+                 * @example {
+                 *       "statusCode": 429,
+                 *       "message": "Too many requests. Please wait and try again.",
+                 *       "errors": []
+                 *     }
+                 */
+                "application/json": components["schemas"]["Error"];
+            };
+        };
+        /** @description The email could not be sent. The user can retry at once */
+        EmailNotSent: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                /**
+                 * @example {
+                 *       "statusCode": 503,
+                 *       "message": "We could not send the email. Please try again.",
                  *       "errors": []
                  *     }
                  */
@@ -296,12 +546,458 @@ export interface operations {
                     "application/json": {
                         /** @description A JWT that lasts 15 minutes */
                         accessToken: string;
-                        /** @description Lasts 90 days. The endpoint that uses it comes in S1.2.4 */
+                        /** @description Lasts 90 days, and 90 days again each time it is used to refresh */
                         refreshToken: string;
                     };
                 };
             };
             400: components["responses"]["BadRequest"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    refreshAccessToken: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    refreshToken: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Still logged in */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description A JWT that lasts 15 minutes */
+                        accessToken: string;
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            /** @description The refresh token is unknown, expired or logged out, or the account is deleted. Go to the login screen */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 401,
+                     *       "message": "Please log in again.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    logout: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    refreshToken: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Logged out. The same answer if it was already logged out */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    getAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The account of the logged-in user */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description Null until the user has chosen
+                         * @example candidate
+                         * @enum {string|null}
+                         */
+                        type: "candidate" | "representative" | null;
+                        /**
+                         * @description Country of residence, an ISO 3166-1 code. Null until it is saved
+                         * @example PK
+                         */
+                        country: string | null;
+                        /** @description Null until the candidate has saved these details */
+                        candidate: {
+                            /**
+                             * @example female
+                             * @enum {string}
+                             */
+                            gender: "male" | "female";
+                            /**
+                             * Format: date
+                             * @example 2000-05-31
+                             */
+                            dateOfBirth: string;
+                        } | null;
+                    };
+                };
+            };
+            401: components["responses"]["NotLoggedIn"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    setAccountType: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    type: "candidate" | "representative";
+                };
+            };
+        };
+        responses: {
+            /** @description Saved. The same answer if this type was already chosen */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            /** @description The user has saved candidate details, so they cannot become a representative */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "You can't change this after adding your details.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    setAccountCountry: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /**
+                     * @description Country of residence, not nationality. An ISO 3166-1 code in capitals
+                     * @example PK
+                     */
+                    country: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Saved */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description The country is not open, or is missing or badly written ("Please choose your country."). "errors" is empty when the body is not valid JSON */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "message": "Please check the details you entered.",
+                     *       "errors": [
+                     *         {
+                     *           "field": "country",
+                     *           "message": "Ejaab is not available in your country yet."
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            401: components["responses"]["NotLoggedIn"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    setCandidateDetails: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /**
+                     * @example female
+                     * @enum {string}
+                     */
+                    gender: "male" | "female";
+                    /**
+                     * Format: date
+                     * @description At least 18 and at most 100 years ago. Today is the date in UTC
+                     * @example 2000-05-31
+                     */
+                    dateOfBirth: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Saved */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Something in the request is wrong. "errors" names one wrong field, and is empty when the body is not valid JSON */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "message": "Please check the details you entered.",
+                     *       "errors": [
+                     *         {
+                     *           "field": "dateOfBirth",
+                     *           "message": "You must be at least 18 to use Ejaab."
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            401: components["responses"]["NotLoggedIn"];
+            /** @description The user is a representative, or has not chosen a type */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "Only a candidate can add these details.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    requestAdminEmailCode: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /**
+                     * Format: email
+                     * @example sana@example.com
+                     */
+                    email: string;
+                };
+            };
+        };
+        responses: {
+            /** @description If the email belongs to an admin, the code was sent. It works for 10 minutes */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["EmailNotSent"];
+        };
+    };
+    verifyAdminEmailCode: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /**
+                     * Format: email
+                     * @example sana@example.com
+                     */
+                    email: string;
+                    /**
+                     * @description Text, not a number, because it can start with 0
+                     * @example 012345
+                     */
+                    code: string;
+                };
+            };
+        };
+        responses: {
+            /** @description The code is right. Continue with the authenticator app */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Send this with the code from the authenticator app */
+                        loginToken: string;
+                        /** @description Null when the authenticator app is already set up. Otherwise show it, so the admin can add Ejaab to their app */
+                        setup: {
+                            /**
+                             * @description For typing into the app by hand
+                             * @example JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP
+                             */
+                            key: string;
+                            /**
+                             * @description Show this as a QR code
+                             * @example otpauth://totp/Ejaab%20Admin:sana@example.com?issuer=Ejaab%20Admin&secret=JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP
+                             */
+                            url: string;
+                        } | null;
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    verifyAdminAuthenticator: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    loginToken: string;
+                    /**
+                     * @description Text, not a number, because it can start with 0
+                     * @example 012345
+                     */
+                    code: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Logged in */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description The admin token. It lasts 12 hours and is not renewed */
+                        token: string;
+                        /** Format: date-time */
+                        expiresAt: string;
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            /** @description The login token is unknown, already used or over 10 minutes old, or had 5 wrong codes. Go back to step 1 */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 401,
+                     *       "message": "Your login has expired. Please start again.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    adminLogout: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Logged out. The same answer if it was already logged out */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
             500: components["responses"]["ServerError"];
         };
     };

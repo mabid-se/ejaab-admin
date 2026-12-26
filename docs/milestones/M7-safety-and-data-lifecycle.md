@@ -11,15 +11,15 @@
 ## Slices in build order
 
 **1. Moderation**
-- S7.2.1 Moderation queue; staff access to reported chats only, logged (DEC-060). _(needs `ejaab-api`)_ [F7.2: DEC-079]
-- S7.2.2 Enforcement ladder: warning, restriction, suspension, ban. _(needs `ejaab-api`; also in `ejaab-mobile`)_ [F7.2: DEC-079]
-- S7.2.3 Appeals reviewed by a different moderator. _(needs `ejaab-api`; also in `ejaab-mobile`)_ [F7.2: DEC-079]
-- S7.2.4 Sensitive sect reports: Senior Moderators only, no automatic action (DEC-071). _(needs `ejaab-api`)_ [F7.2: DEC-079]
-- S7.2.5 View one user's activity on an open case, logged (DEC-126). _(needs `ejaab-api`)_ [F7.2: DEC-079]
+- M7-02 Moderation queue: Moderation queue; staff access to reported chats only, logged (DEC-060). _(needs `ejaab-api`)_ [F7.2: DEC-079]
+- M7-03 Enforcement ladder: warning, restriction, suspension, ban. _(needs `ejaab-api`; also in `ejaab-mobile`)_ [F7.2: DEC-079]
+- M7-04 Appeals review: Appeals reviewed by a different moderator. _(needs `ejaab-api`; also in `ejaab-mobile`)_ [F7.2: DEC-079]
+- M7-05 Sensitive sect reports: Senior Moderators only, no automatic action (DEC-071). _(needs `ejaab-api`)_ [F7.2: DEC-079]
+- M7-06 User activity view: View one user's activity on an open case, logged (DEC-126). _(needs `ejaab-api`)_ [F7.2: DEC-079]
 
 **2. Restricted data**
-- S7.4.4 Restricted safety-record archive, opened with a ticket by Senior Moderator or above; no Support access (DEC-178). _(needs `ejaab-api`)_ [F7.4: DEC-076, DEC-080, DEC-124]
-- S7.4.3 Admin hard delete with reason and second approval for chats/reports. _(needs `ejaab-api`)_ [F7.4: DEC-076, DEC-080, DEC-124]
+- M7-12 Safety record archive: Restricted safety-record archive, opened with a ticket by Senior Moderator or above; no Support access (DEC-178). _(needs `ejaab-api`)_ [F7.4: DEC-076, DEC-080, DEC-124]
+- M7-11 Admin hard delete: Admin hard delete with reason and second approval for chats/reports. _(needs `ejaab-api`)_ [F7.4: DEC-076, DEC-080, DEC-124]
 
 ## Main rules
 

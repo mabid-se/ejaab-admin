@@ -11,7 +11,7 @@
 ## Slices in build order
 
 **1. Option lists**
-- S2.5.1 Admin screens to manage option lists. _(needs `ejaab-api`)_ [F2.5: DEC-122]
+- M2-16 Option list screens: Admin screens to manage option lists. _(needs `ejaab-api`)_ [F2.5: DEC-122]
 
 ## Main rules
 
@@ -25,4 +25,4 @@ AC-PRF-005, AC-PRF-009 (the admin parts).
 
 ## Open points
 
-- **Early priority:** the mobile education and profession screens (S2.1.2) need these lists filled.
+- **Early priority:** the mobile education and profession screens (M2-02) need these lists filled.

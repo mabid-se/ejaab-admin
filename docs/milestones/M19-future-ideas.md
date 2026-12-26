@@ -11,10 +11,10 @@
 ## Slices in build order
 
 **1. "Married" status**
-- S19.1.1 "Married" status with its safeguards, only after legal review. _(needs `ejaab-api`; also in `ejaab-mobile`, `ejaab-web`)_ [F19.1: DEC-044]
+- M19-01 Married status: "Married" status with its safeguards, only after legal review. _(needs `ejaab-api`; also in `ejaab-mobile`, `ejaab-web`)_ [F19.1: DEC-044]
 
 **2. Automated verification**
-- S19.5.1 Paid automated ID checks, only when volume requires it. _(needs `ejaab-api`)_ [F19.5: DEC-096]
+- M19-05 Automated ID checks: Paid automated ID checks, only when volume requires it. _(needs `ejaab-api`)_ [F19.5: DEC-096]
 
 ## Main rules
 

@@ -11,8 +11,8 @@
 ## Slices in build order
 
 **1. Free and Premium limits**
-- S14.3.1 Separate Free and Premium limits, changed by admins without an app release. _(needs `ejaab-api`)_ [F14.3: DEC-117]
-- S14.3.4 Priority support for Premium. _(needs `ejaab-api`)_ [F14.3: DEC-117]
+- M14-07 Free and Premium limits: Separate Free and Premium limits, changed by admins without an app release. _(needs `ejaab-api`)_ [F14.3: DEC-117]
+- M14-10 Priority support: Priority support for Premium. _(needs `ejaab-api`)_ [F14.3: DEC-117]
 
 ## Main rules
 
@@ -32,4 +32,4 @@ AC-MON-001 to 004.
 
 ## Open points
 
-- **"Priority support"** (S14.3.4): what the user gets, and how support requests arrive, is not decided.
+- **"Priority support"** (M14-10): what the user gets, and how support requests arrive, is not decided.

@@ -57,7 +57,7 @@ component → tRPC hook → tRPC router on the Next.js server → Go API
 - Components are at most 200 lines. Logic goes in hooks (`src/hooks`), and components only display.
 - Shared components take props and never fetch data.
 - Components are arrow functions with a default export. Types, constants and helpers are named exports.
-- No inline styles. No ternaries inside `className`: use `aria-*` or `data-*` attributes with Tailwind variants, or `cva`. On mobile, the styling approach is chosen in the S1.1.1 spec and follows the same intent.
+- No inline styles. No ternaries inside `className`: use `aria-*` or `data-*` attributes with Tailwind variants, or `cva`. On mobile, the styling approach is chosen in the M1-01 spec and follows the same intent.
 - No nested ternaries. At most one ternary in a component's JSX.
 - Colours, spacing and fonts come from design tokens.
 - All visible text comes from translation files, and layouts work right-to-left (DEC-125).
@@ -79,7 +79,7 @@ The skills in `.claude/skills` are mandatory (DEC-192). `AGENTS.md` says when to
 
 | | Go API | Web and admin | Mobile |
 |---|---|---|---|
-| Unit | `go test ./...` | Vitest + Testing Library | Chosen in the S1.1.1 spec |
+| Unit | `go test ./...` | Vitest + Testing Library | Chosen in the M1-01 spec |
 | End to end | HTTP tests on a test database | Maestro | Maestro |
 | Checks | `gofmt`, `go vet` | ESLint, Prettier, typecheck | ESLint, Prettier, typecheck |
 
