@@ -16,7 +16,7 @@ Copy one into a **fresh chat** opened in this project and fill in the `<...>` pa
 ## Prompt A: write the spec
 
 ```
-Read AGENTS.md, docs/PROGRESS.md and docs/milestones/<milestone file>.
+Read docs/PROGRESS.md and docs/milestones/<milestone file>.
 Use the write-spec skill to draft the spec for slice <slice id>.
 Take the rules and acceptance criteria from the milestone file and the requirement files it names. Check its "Open points" for anything that affects this slice.
 Look up facts yourself. Ask me only for decisions, one at a time, each with your recommendation.
@@ -27,7 +27,8 @@ Finish with 5 lines in plain words: what this slice will do, what it will not do
 ## Prompt B: build it (only after the spec is approved)
 
 ```
-Read AGENTS.md and docs/specs/<spec file>. If its Status is not approved, stop and tell me.
+Read docs/specs/<spec file>. If its Status is not approved, stop and tell me.
+If you need openapi.yaml, search it and read only the parts this slice uses, not the whole file.
 Use the tdd skill, one acceptance criterion at a time: failing test, minimum code, then tidy up. Load every other skill that AGENTS.md requires for this work.
 Build only what the spec says, in the simplest way. Add no dependency that the spec does not name.
 If the spec is wrong or an API endpoint is missing, stop and tell me instead of guessing.
@@ -40,7 +41,7 @@ Do not commit or push.
 Never paste passwords, tokens or real people's data.
 
 ```
-Read AGENTS.md and docs/specs/<spec file>.
+Read docs/specs/<spec file>.
 What I saw: <exact error message or behaviour>
 What I expected: <expected result>
 How to repeat it: <steps>
