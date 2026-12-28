@@ -5,7 +5,8 @@ The Next.js admin dashboard for Ejaab, at admin.ejaab.app. Staff use it to verif
 ## Hard rules
 
 - **Never read, print, search or edit a real `.env` file.** Use only `.env.example`, and tell the owner what to add. The owner runs commands that load secrets.
-- **Never commit or push** unless the owner explicitly asks. When a slice is done, give a ready-to-use Conventional Commits message.
+- **Commit and push only slice branches of an approved milestone run** (see Workflow), or when the owner asks. Never push to `main`, force-push, merge or open a pull request.
+- Use Conventional Commits. **No Claude signature, `Co-Authored-By` line or session link** in commits, branches or pull request text.
 - **Change files only in `ejaab-admin`.** Other sessions may be working in the other repositories at the same time.
 - Ask before adding a dependency.
 - No personal data, tokens or message content in logs. Use fake data only.
@@ -25,15 +26,22 @@ Load the matching skill **before** starting that work, every time. Skipping one 
 
 ## Workflow
 
-1. Take the next slice from `docs/PROGRESS.md`; its milestone file in `docs/milestones/` has the full text, build order and main rules.
-2. Write its spec (`write-spec`), then stop until the owner approves it.
-3. Build it test-first (`tdd`).
-4. Check it and hand it over (`finish-slice`). Then mark the slice done in its milestone file: put ✅ right after its ID (`- M1-04 ✅ Translation files`).
+The owner approves a whole milestone at once. One session drafts all its specs, then **each slice is built in its own new session**. A new session knows only what is in the repository, so write every decision into the specs.
+
+1. **Specs:** take the current milestone from `docs/PROGRESS.md`; its file in `docs/milestones/` has the full text, build order and main rules. On a branch such as `M1-Specs`, draft the specs of all its remaining slices (`write-spec`). Ask all questions together, each with a recommendation. Then stop until the owner approves. Write the answers into the specs, set them to `Status: approved`, put the build order in `docs/PROGRESS.md`, and commit and push that branch. This ends the specs session.
+2. **Build, one slice per session:** take the first unfinished slice in `docs/PROGRESS.md`. Check that its spec is approved, that its API slice is done (see below), that there are no uncommitted changes, and that the current branch is the previous slice's (or the specs branch, for the first). If not, stop and tell the owner. Start a branch from it, named like `M1-18-SettingsScreen`. Build it test-first (`tdd`) and check it (`finish-slice`). Put ✅ after its ID in the milestone file (`- M1-04 ✅ Translation files`) and update `docs/PROGRESS.md`.
+3. **Push** the branch only when every check passes. Then stop: the next slice starts in a new session.
+4. **If blocked** or the spec is wrong, don't guess: push nothing, write the reason under "Waiting" in `docs/PROGRESS.md`, and tell the owner.
+5. **After the last slice,** give the owner one pull request title and description for the last branch, which holds the whole milestone, and a short list of what they must do.
+
+- **Mockup slices are never part of a run.** They need the owner's feedback to decide the design, so do them separately, one at a time with the owner. The specs session lists the screens that need a mockup first. A slice that needs an undecided design waits until the owner has agreed to it.
+- When the owner must set something up (keys, accounts), write a guide in `docs/` as short, simple steps, not paragraphs.
 
 ## The API contract
 
 - The contract is `../ejaab-api/openapi.yaml`. Read it, but never edit it from here.
-- Slices marked "needs `ejaab-api`" can start once their endpoints are in that file, even if the Go code isn't finished: build and test against mocked responses that match the contract, then check against the real API before marking the slice done.
+- A slice marked "needs `ejaab-api`" can start once the same slice has ✅ in `../ejaab-api/docs/milestones/`. If the API has no slice with that ID, its endpoints must be in `../ejaab-api/openapi.yaml`. Otherwise stop and tell the owner which API slice is missing.
+- Test against mocked responses that match the contract, then check against the real API before marking the slice done.
 - If an endpoint is missing, stop and tell the owner exactly what is needed (method, path, request, response, errors). Don't invent one.
 - `bun run generate:api` turns the contract into TypeScript types. Never write API types by hand.
 
@@ -55,7 +63,7 @@ Load the matching skill **before** starting that work, every time. Skipping one 
 |---|---|
 | `docs/PROGRESS.md` | What is done and what is next. Read this first |
 | `docs/milestones/` | The plan: phases and milestones in `README.md`, slices in one file per milestone. Read only the current one |
-| `docs/prompts/README.md` | The owner's prompts: A writes a spec, B builds it, C fixes errors and findings |
+| `docs/prompts/README.md` | The owner's prompts: A writes a milestone's specs, B builds the next slice, C fixes errors and findings, D drafts a mockup |
 | `docs/STANDARDS.md` | Full engineering rules |
 | `docs/requirements/` | What the product must do. Read only the files a slice needs |
 | `docs/requirements/OPEN_QUESTIONS_AND_DECISIONS.md` | The meaning of every DEC-xxx. Search it for the number; don't read it all |

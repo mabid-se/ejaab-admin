@@ -77,4 +77,4 @@ Total here: 35 slices. Plans for P3 to P5 may change after launch.
 
 ## Which repository goes first
 
-`ejaab-api` leads, one slice at a time. A slice marked "needs `ejaab-api`" can start once its endpoints are in `../ejaab-api/openapi.yaml`.
+`ejaab-api` leads, one slice at a time. A slice marked "needs `ejaab-api`" can start once the same slice has ✅ in `../ejaab-api/docs/milestones/`. If the API has no slice with that ID, its endpoints must be in `../ejaab-api/openapi.yaml`. Otherwise stop and tell the owner which API slice is missing.
