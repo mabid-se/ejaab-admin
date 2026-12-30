@@ -78,6 +78,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/auth/google": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Sign up or log in with Google
+         * @description Public. Opens the account with the same email, or creates it if there is none.
+         */
+        post: operations["logInWithGoogle"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/apple": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Sign up or log in with Apple
+         * @description Public. Opens the account with the same email, or creates it if there is none. "Hide My Email" works, but counts as a different email address.
+         */
+        post: operations["logInWithApple"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/refresh": {
         parameters: {
             query?: never;
@@ -127,7 +167,7 @@ export interface paths {
         };
         /**
          * Read your own account
-         * @description For logged-in users. Call it after login: when "type" is null, ask the user whether they are a candidate or a representative. When "type" is candidate and "candidate" is null, ask for gender and date of birth. When "country" is null, ask which country they live in.
+         * @description For logged-in users. Call it after login: when "type" is null, ask the user whether they are a candidate or a representative. When "type" is candidate and "candidate" is null, ask for gender and date of birth. When "country" is null, ask which country they live in. When "analyticsConsent" is null, ask whether we may record how they use the app.
          */
         get: operations["getAccount"];
         put?: never;
@@ -192,6 +232,1269 @@ export interface paths {
          */
         put: operations["setCandidateDetails"];
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/account/analytics-consent": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Allow or refuse analytics
+         * @description For logged-in users, at any time. Refusing blocks nothing else in the app. Safety events, such as logins, are recorded either way.
+         */
+        put: operations["setAnalyticsConsent"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/option-lists/{list}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Which list */
+                list: components["schemas"]["OptionListName"];
+            };
+            cookie?: never;
+        };
+        /**
+         * Read a list of options to choose from
+         * @description For logged-in users. All options are on page 1, already sorted. Hidden options are left out. (M2-16)
+         */
+        get: operations["getOptionList"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read the whole profile
+         * @description For a candidate, their own profile. For a representative, the profile they manage: the API finds it from the token. "missing" lists what is still needed before the profile can be submitted. Sections are added one by one while M2 is built. (M2-01 to M2-08)
+         */
+        get: operations["getProfile"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/basics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Save name, nationalities, origin and residence
+         * @description For a candidate, or a representative who may edit the profile. Replaces the whole section: an answer that is left out or null becomes empty. If one answer is wrong, nothing is saved. (M2-01)
+         */
+        put: operations["setBasics"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/education-and-work": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Save education and profession
+         * @description For a candidate, or a representative who may edit the profile. Replaces the whole section: an answer that is left out or null becomes empty. If one answer is wrong, nothing is saved. (M2-02)
+         */
+        put: operations["setEducationAndWork"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/languages-and-height": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Save languages and height
+         * @description For a candidate, or a representative who may edit the profile. Replaces the whole section: an answer that is left out or null becomes empty. If one answer is wrong, nothing is saved. (M2-03)
+         */
+        put: operations["setLanguagesAndHeight"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/texts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Save the three free texts
+         * @description For a candidate, or a representative who may edit the profile. Replaces the whole section: an answer that is left out or null becomes empty. If one answer is wrong, nothing is saved. A text with a phone number, email, link or @name is refused. (M2-04)
+         */
+        put: operations["setTexts"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/religion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Save religious practice and school of thought
+         * @description For a candidate, or a representative who may edit the profile. Replaces the whole section: an answer that is left out or null becomes empty. If one answer is wrong, nothing is saved. When the user picks prefer_not_to_say, the app must show: "This may reduce your matches, because some people need an answer here." The answer is still accepted. (M2-05)
+         */
+        put: operations["setReligion"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/marital-status-and-children": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Save marital status and children
+         * @description For a candidate, or a representative who may edit the profile. Replaces the whole section: an answer that is left out or null becomes empty. If one answer is wrong, nothing is saved. (M2-06)
+         */
+        put: operations["setMaritalStatusAndChildren"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/family-and-relocation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Save family role, living arrangement and relocation
+         * @description For a candidate, or a representative who may edit the profile. Replaces the whole section: an answer that is left out or null becomes empty. If one answer is wrong, nothing is saved. (M2-07)
+         */
+        put: operations["setFamilyAndRelocation"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/career-and-lifestyle": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Save career, timeline, revert and smoking
+         * @description For a candidate, or a representative who may edit the profile. Replaces the whole section: an answer that is left out or null becomes empty. If one answer is wrong, nothing is saved. (M2-08)
+         */
+        put: operations["setCareerAndLifestyle"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/preferences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read partner preferences
+         * @description For a candidate or their representative. A field that is not in the list is "No Preference". (M2-09, M2-12)
+         */
+        get: operations["listPreferences"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/preferences/{field}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description What the preference is about */
+                field: components["schemas"]["PreferenceField"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Save one partner preference
+         * @description For a candidate, or a representative who may edit the profile. Replaces the old preference for this field. Without a level it is Preferred. marriageTimeline, familyRole, movement and madhhab can only be Preferred. (M2-09, M2-12)
+         */
+        put: operations["setPreference"];
+        post?: never;
+        /**
+         * Set a field to No Preference
+         * @description For a candidate, or a representative who may edit the profile. (M2-09)
+         */
+        delete: operations["deletePreference"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/preferences/{field}/effect": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description What the preference is about */
+                field: components["schemas"]["PreferenceField"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * See roughly what a Mandatory preference would hide
+         * @description For a candidate, or a representative who may edit the profile. Call it before the user makes a preference Mandatory. It saves nothing. (M4-08)
+         */
+        post: operations["previewMandatory"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/privacy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read your privacy settings
+         * @description Only for the candidate, never for a representative. (M2-11, M2-14, M2-15)
+         */
+        get: operations["getPrivacy"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/privacy/invitations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Choose who can send you invitations
+         * @description Only for the candidate, never for a representative. (M2-11)
+         */
+        put: operations["setWhoCanInvite"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/privacy/photos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Choose who sees your photos
+         * @description Only for the candidate, never for a representative. (M2-14)
+         */
+        put: operations["setPhotoPrivacy"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/privacy/fields": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Choose who sees each answer
+         * @description Only for the candidate, never for a representative. (Fields that are left out do not change. M2-15)
+         */
+        put: operations["setFieldVisibility"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/privacy/name": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Show only your first name until you accept someone
+         * @description Only for the candidate, never for a representative. (M2-15)
+         */
+        put: operations["setNamePrivacy"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/selected-users": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the people you selected
+         * @description Only for the candidate, never for a representative. They see what is set to selected_users. 20 on each page. People who are no longer available are left out. (M4-04)
+         */
+        get: operations["listSelectedUsers"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/selected-users/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The candidate, from a card */
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Add someone to your selected users
+         * @description Only for the candidate, never for a representative. The other person is not told. (M4-04)
+         */
+        put: operations["selectUser"];
+        post?: never;
+        /**
+         * Remove someone from your selected users
+         * @description Only for the candidate, never for a representative. Counts at once. (M4-04)
+         */
+        delete: operations["unselectUser"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/phone": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Save your phone number
+         * @description Only for the candidate, never for a representative. The user must choose Private or Open: never choose for them. A new number is not verified. (M2-15)
+         */
+        put: operations["setPhone"];
+        post?: never;
+        /**
+         * Remove your phone number
+         * @description Only for the candidate, never for a representative. (M2-15)
+         */
+        delete: operations["deletePhone"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/phone/verification": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Get the WhatsApp link that verifies your number
+         * @description Only for the candidate, never for a representative. Open "url": it starts WhatsApp with a ready message. When the user comes back, read phone.verified from GET /api/v1/profile/privacy. (M2-25)
+         */
+        post: operations["startPhoneVerification"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/photos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the profile photos
+         * @description For a candidate or their representative. The main photo is first. Each link works for 15 minutes. (M2-13, M2-14)
+         */
+        get: operations["listPhotos"];
+        put?: never;
+        /**
+         * Add a photo
+         * @description For a candidate, or a representative who may upload photos. The body is the picture itself. Send an upright JPEG of at most 2048 pixels and 3 MB, at least 400 pixels wide and high. (M2-13)
+         */
+        post: operations["addPhoto"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/photos/order": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Change the order of the photos
+         * @description For a candidate, or a representative who may upload photos. List every photo once. The first one is the main photo. (M2-13)
+         */
+        put: operations["orderPhotos"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/photos/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The photo */
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Remove a photo
+         * @description For a candidate, or a representative who may upload photos. (M2-13)
+         */
+        delete: operations["deletePhoto"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/photos/{id}/visibility": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The photo */
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Choose who sees one photo
+         * @description Only for the candidate, never for a representative. A photo can never be more open than the album. (M2-14)
+         */
+        put: operations["setPhotoVisibility"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * See how far the review of the profile is
+         * @description For a candidate or their active representative. Show the text for each reason yourself, so it can be translated. (M3-01, M3-03, M3-05, M3-07, M3-10, M3-11)
+         */
+        get: operations["getReview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Send the profile for review
+         * @description For the candidate, or a representative who may edit the profile. Starts the identity check, the profile review, or both, whichever is needed. Also used to send again after a rejection, a changed name or an expired document. (M3-01)
+         */
+        post: operations["submitProfile"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/identity-change": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Cancel a changed name, gender or date of birth
+         * @description For the candidate, or a representative who may edit the profile. Only before it is submitted. (M3-10)
+         */
+        delete: operations["cancelIdentityChange"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/identity": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * See which ID images were sent
+         * @description For a candidate or their representative. The images themselves are never returned. (M2-18)
+         */
+        get: operations["getIdentity"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/identity/document": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Choose the ID document
+         * @description For a candidate, or a representative who may edit the profile. Changing the document deletes the old front and back. A driving licence is accepted only from AU, CA, DK, GB, IE, NZ and US. (M2-18)
+         */
+        put: operations["setIdentityDocument"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/identity/images/{kind}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A passport has no back */
+                kind: "front" | "back" | "selfie";
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Send an ID image or the selfie
+         * @description The candidate, or for front and back also a representative who may edit the profile. The body is the picture itself, with the same rules as a photo. Take the selfie with the camera only, never from the gallery. Sending it again replaces the old one. (M2-18)
+         */
+        put: operations["setIdentityImage"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/representative": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Save your own name as a representative
+         * @description For representatives. Needed before they create a draft or accept a link. (M2-17)
+         */
+        put: operations["setRepresentativeName"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/representative/identity": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * See your own identity check as a representative
+         * @description For representatives of every role. This is about the representative. For the candidate they manage, use /api/v1/identity. The images themselves are never returned. (M3-08)
+         */
+        get: operations["getOwnIdentity"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/representative/identity/document": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Choose your own ID document
+         * @description For representatives. The rules are those of /api/v1/identity/document. (M3-08)
+         */
+        put: operations["setOwnIdentityDocument"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/representative/identity/images/{kind}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A passport has no back */
+                kind: "front" | "back" | "selfie";
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Send your own ID image or selfie
+         * @description For representatives. The rules are those of /api/v1/identity/images. (M3-08)
+         */
+        put: operations["setOwnIdentityImage"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/representative/identity/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Send your own ID for checking
+         * @description For representatives. (M3-08)
+         */
+        post: operations["submitOwnIdentity"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/representative/identity-change": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Cancel your own changed name
+         * @description For representatives. Only before it is submitted. (M3-10)
+         */
+        delete: operations["cancelOwnNameChange"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/representative/candidate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create a draft profile for a candidate
+         * @description For representatives. Afterwards use /api/v1/profile and its sections to fill it in. Under 18, or a country that is not open, is refused. (M2-17)
+         */
+        post: operations["createDraft"];
+        /**
+         * Cancel the draft
+         * @description For the representative, until the candidate has joined. The draft is hidden at once and its link stops working. (M2-17)
+         */
+        delete: operations["cancelDraft"];
+        options?: never;
+        head?: never;
+        /**
+         * Correct gender, date of birth or relationship
+         * @description For the representative, until the candidate has joined. Send only what changes. (M2-17)
+         */
+        patch: operations["correctDraft"];
+        trace?: never;
+    };
+    "/api/v1/representative/consent-link": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Make the consent link for the candidate
+         * @description For the representative of a draft. A new link replaces the old one. Share the link from the phone, or send an email address and we email it too. If the email can't be sent, the old link still works. (M2-19)
+         */
+        post: operations["createConsentLink"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/links/view": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * See what a link is for
+         * @description Public. Call it when the app is opened by https://ejaab.app/link/<token>. (M2-19, M2-21)
+         */
+        post: operations["viewLink"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/links/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Agree to a link
+         * @description For logged-in users. For kind consent, show this text with the representativeName from the link: "I agree to this profile, and I agree that <name> manages it for me." We keep it as a record. Then send "agreed": true: the profile becomes the user's own, and the app then asks for the selfie. For kind representative, send "relationship": the user then waits until the candidate confirms. (M2-19, M2-21)
+         */
+        post: operations["acceptLink"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/links/decline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Refuse a link
+         * @description Public, so that nobody needs an account to say no. For kind consent the draft is hidden. (M2-19, M2-21)
+         */
+        post: operations["declineLink"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/representatives": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List your representatives
+         * @description Only for the candidate, never for a representative. (M2-20, M2-21)
+         */
+        get: operations["listRepresentatives"];
+        put?: never;
+        /**
+         * Invite a representative
+         * @description Only for the candidate, never for a representative. Share the link from the phone. (M2-21)
+         */
+        post: operations["inviteRepresentative"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/representatives/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The representative */
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Remove a representative
+         * @description Only for the candidate, never for a representative. Counts at once, and the person is notified. Also cancels an open link or a waiting person. (M2-21)
+         */
+        delete: operations["removeRepresentative"];
+        options?: never;
+        head?: never;
+        /**
+         * Change a role or its permissions
+         * @description Only for the candidate, never for a representative. Send one or both. Another role brings its own permissions, unless you send them too. The list replaces the old one, and an empty list leaves only reading the profile. Permissions of a wali can't be changed. (M2-20)
+         */
+        patch: operations["changeRepresentative"];
+        trace?: never;
+    };
+    "/api/v1/profile/representatives/{id}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The representative */
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Give a waiting representative access
+         * @description Only for the candidate, never for a representative. (M2-21)
+         */
+        post: operations["confirmRepresentative"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * See who changed what
+         * @description For the candidate and active representatives. Newest first, 50 on each page. Changes to privacy settings and the phone number are not in it. (M2-21)
+         */
+        get: operations["listProfileHistory"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Search for candidates
+         * @description Always the opposite gender. All filters must match, and someone who hides or did not answer a filtered question is not found. Unverified users get blurred cards, and can only filter on age, country, city and profession. A representative needs the permission browse. (M4-01 to M4-03)
+         */
+        post: operations["searchCandidates"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/candidates/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The candidate, from a card */
+                id: string;
+            };
+            cookie?: never;
+        };
+        /**
+         * Open the profile of another candidate
+         * @description For verified users. A representative needs the permission browse. Hidden and unanswered questions look the same. (M4-04)
+         */
+        get: operations["getCandidate"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/candidates/{id}/not-interested": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The candidate, from a card */
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Mark someone as Not interested
+         * @description A representative needs the permission shortlist. The person leaves the search, recommendations and shortlist, and is not told. (M4-12)
+         */
+        put: operations["markNotInterested"];
+        post?: never;
+        /**
+         * Undo Not interested
+         * @description A representative needs the permission shortlist. (M4-12)
+         */
+        delete: operations["undoNotInterested"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/candidates/{id}/shortlist": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The candidate, from a card */
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Add someone to the shortlist
+         * @description A representative needs the permission shortlist. The person is not told. This also undoes Not interested. (M4-14)
+         */
+        put: operations["addToShortlist"];
+        post?: never;
+        /**
+         * Remove someone from the shortlist
+         * @description A representative needs the permission shortlist. Removes the person for everyone who shares the list. (M4-14)
+         */
+        delete: operations["removeFromShortlist"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recommendations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read the recommendations of today
+         * @description For verified users. A representative needs the permission browse. A new set is made every night. (M4-12)
+         */
+        get: operations["listRecommendations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/close-matches": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read the close matches of today
+         * @description People who miss exactly one of the user's own Mandatory preferences. The rest is as in the recommendations. (M4-13)
+         */
+        get: operations["listCloseMatches"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/not-interested": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the people marked as Not interested
+         * @description A representative needs the permission browse. People who are no longer available are left out. (M4-12)
+         */
+        get: operations["listNotInterested"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/shortlist": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read the shortlist
+         * @description The candidate and the representatives share one list. A representative needs the permission browse. People who are no longer available are left out. (M4-14)
+         */
+        get: operations["listShortlist"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/push-token": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Register this phone for notifications
+         * @description For logged-in users. Send it after each login, and when Expo gives the phone a new token. Logging out ends the notifications by itself. Every notification has a "type" in its data: profile_changed, representative_waiting, access_changed, consent_reminder, review_updated or document_expiry. (M2-23)
+         */
+        put: operations["setPushToken"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/webhooks/whatsapp": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Meta's setup check
+         * @description Only for Meta, not for our apps. (M2-25)
+         */
+        get: operations["checkWhatsAppWebhook"];
+        put?: never;
+        /**
+         * Receive a WhatsApp message
+         * @description Only for Meta, not for our apps. Needs the header X-Hub-Signature-256. (M2-25)
+         */
+        post: operations["receiveWhatsAppMessage"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Record what a user or website visitor does
+         * @description Send events within about a minute, because the server uses its own time. For a logged-in user, send the access token: their events are saved only if they allowed analytics, and the answer is the same either way. For a website visitor, send no token but a "guestId". Send a useful User-Agent, such as "Ejaab/1.0.0 (Android 15; Pixel 8)". Sign-ups and logins are recorded by the server itself.
+         */
+        post: operations["recordEvents"];
         delete?: never;
         options?: never;
         head?: never;
@@ -278,10 +1581,1371 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read who is logged in to the admin dashboard, and what they may do
+         * @description For every logged-in admin. Use "permissions" to show or hide menus and buttons. The API still checks every request itself. A changed role counts from the next request, without a new login.
+         */
+        get: operations["getAdminMe"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/admins": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List everyone who can log in to the admin dashboard
+         * @description Needs the permission manage_admins. Sorted by email, without removed admins. There are few admins, so all of them are on page 1.
+         */
+        get: operations["listAdmins"];
+        put?: never;
+        /**
+         * Add an admin
+         * @description Needs the permission manage_admins. No email is sent, so tell the person yourself. They set up their authenticator app at their first login. A removed admin can be added again: they keep their ID, get the new role and must set up their authenticator app again.
+         */
+        post: operations["addAdmin"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/admins/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The admin's ID, from the list */
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Remove an admin
+         * @description Needs the permission manage_admins. The admin is logged out everywhere at once and can't log in again. You can't remove yourself.
+         */
+        delete: operations["removeAdmin"];
+        options?: never;
+        head?: never;
+        /**
+         * Change an admin's role
+         * @description Needs the permission manage_admins. The new role counts from that admin's next request. You can't change your own role.
+         */
+        patch: operations["changeAdminRole"];
+        trace?: never;
+    };
+    "/api/v1/admin/audit-log": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Search the record of admin actions
+         * @description Needs the permission view_audit_log. Newest first, 50 on each page. The filters can be used together.
+         */
+        get: operations["listAuditLog"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the platform settings
+         * @description Needs the permission manage_settings. There are few settings, so all of them are on page 1. New ones appear here when a feature adds them.
+         */
+        get: operations["listSettings"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/settings/{key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The setting's key, from the list */
+                key: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Change a platform setting
+         * @description Needs the permission manage_settings. Counts at once and is written to the audit log. For open_markets, let the admin choose from a list of country names: the API checks only the format, not whether a code exists.
+         */
+        put: operations["changeSetting"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/option-lists/{list}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Which list */
+                list: components["schemas"]["OptionListName"];
+            };
+            cookie?: never;
+        };
+        /**
+         * Read a list with its hidden options
+         * @description Needs the permission manage_option_lists. (M2-16)
+         */
+        get: operations["getAdminOptionList"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/option-lists/{list}/options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Which list */
+                list: components["schemas"]["OptionListName"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Add an option
+         * @description Needs the permission manage_option_lists. Users see it at once. Written to the audit log. Without a parentId it is a first-level option. In the list city, a first-level name is a two-letter country code. (M2-16)
+         */
+        post: operations["addOption"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/options/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The option */
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Rename, move, hide or show an option
+         * @description Needs the permission manage_option_lists. Send only what changes. A new name also changes in every profile that uses the option. Hiding keeps it in those profiles. Written to the audit log. (M2-16)
+         */
+        patch: operations["changeOption"];
+        trace?: never;
+    };
+    "/api/v1/admin/home": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * See how much work is waiting
+         * @description For every logged-in admin. (M3-13)
+         */
+        get: operations["getAdminHome"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/identity-checks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the identity checks that wait
+         * @description Needs the permission review_identity. Oldest first, 50 on each page. (M3-02)
+         */
+        get: operations["listIdentityChecks"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/identity-checks/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        /**
+         * Open one identity check
+         * @description Needs the permission view_id_documents. Every view is written to the audit log. The links work for 15 minutes. (M3-02)
+         */
+        get: operations["getIdentityCheck"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/identity-checks/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Approve an identity check
+         * @description Needs the permission review_identity. The number is never stored, only a fingerprint of it. (M3-02)
+         */
+        post: operations["approveIdentityCheck"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/identity-checks/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Reject an identity check
+         * @description Needs the permission review_identity. The user is told. After under_18, fake_document or already_used they can not send it again. (M3-02)
+         */
+        post: operations["rejectIdentityCheck"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/profile-reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the profiles and edits that wait
+         * @description Needs the permission review_profiles. Oldest first, 50 on each page. A new profile appears after the identity is verified. (M3-04)
+         */
+        get: operations["listProfileReviews"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/profile-reviews/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        /**
+         * Open one profile or edit
+         * @description Needs the permission review_profiles. Shows a selfie, so every view is written to the audit log. The links work for 15 minutes. (M3-04, M3-07, M3-10)
+         */
+        get: operations["getProfileReview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/profile-reviews/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Approve a profile or edit
+         * @description Needs the permission review_profiles. The user is told. (M3-05)
+         */
+        post: operations["approveProfileReview"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/profile-reviews/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Reject a profile or edit
+         * @description Needs the permission review_profiles. The user is told and sees the reasons and the note. (M3-05)
+         */
+        post: operations["rejectProfileReview"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/users": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Find users
+         * @description Needs the permission view_users. Newest first, 50 on each page. (M3-14)
+         */
+        get: operations["searchUsers"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/users/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The ID of the account */
+                id: string;
+            };
+            cookie?: never;
+        };
+        /**
+         * Open one user
+         * @description Needs the permission view_users. Every view is written to the audit log. It never has ID documents, photos, texts or chats. (M3-14)
+         */
+        get: operations["getUser"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** @enum {string} */
+        OptionListName: "education_level" | "field_of_study" | "profession" | "language" | "city";
+        Option: {
+            /** Format: uuid */
+            id: string;
+            /** @example IT */
+            name: string;
+            /** @description The second level. Empty in a one-level list */
+            children: components["schemas"]["Option"][];
+        };
+        AdminOption: {
+            /** Format: uuid */
+            id: string;
+            /** @example IT */
+            name: string;
+            /** @example 100 */
+            position: number;
+            hidden: boolean;
+            children: components["schemas"]["AdminOption"][];
+        };
+        ChosenOption: {
+            /** Format: uuid */
+            id: string;
+            /** @example Data analyst */
+            name: string;
+            /**
+             * @description Null for a first-level option
+             * @example IT
+             */
+            parentName: string | null;
+        };
+        Basics: {
+            /** @example Hafsa */
+            firstName: string;
+            /**
+             * @description Null when the person has only one name
+             * @example Khan
+             */
+            lastName?: string | null;
+            /** @description The first one is the primary nationality */
+            nationalities: string[];
+            /** @example PK */
+            origin?: string | null;
+            /**
+             * @description Country of residence. It must be open
+             * @example PK
+             */
+            country: string;
+            /**
+             * Format: uuid
+             * @description A second-level option of the list city
+             */
+            cityId: string;
+        };
+        EducationAndWork: {
+            /** Format: uuid */
+            educationLevelId?: string | null;
+            /**
+             * Format: uuid
+             * @description An option of either level
+             */
+            fieldOfStudyId?: string | null;
+            /**
+             * Format: uuid
+             * @description An option of either level
+             */
+            professionId?: string | null;
+            /** @description Only shown, never used for matching */
+            jobTitle?: string | null;
+        };
+        LanguagesAndHeight: {
+            languages?: {
+                /** Format: uuid */
+                languageId: string;
+                /** @enum {string} */
+                level: "basic" | "conversational" | "fluent" | "native";
+            }[];
+            /** @example 163 */
+            heightCm?: number | null;
+        };
+        Texts: {
+            aboutMe?: string | null;
+            aboutMyFamily?: string | null;
+            lookingFor?: string | null;
+        };
+        Religion: {
+            /**
+             * @description Show the warning when the user picks prefer_not_to_say
+             * @enum {string|null}
+             */
+            practice?: "very_practising" | "practising" | "moderately_practising" | "not_practising" | "prefer_not_to_say" | null;
+            /**
+             * @description Show the warning when the user picks prefer_not_to_say
+             * @enum {string|null}
+             */
+            prayer?: "always" | "usually" | "sometimes" | "rarely" | "prefer_not_to_say" | null;
+            /**
+             * @description Only for women
+             * @enum {string|null}
+             */
+            hijab?: "hijab" | "niqab" | "neither" | null;
+            /** @description Only for men */
+            beard?: boolean | null;
+            /** @enum {string|null} */
+            halalDiet?: "strictly_halal" | "mostly" | "not_particular" | null;
+            /**
+             * @description Show the warning when the user picks prefer_not_to_say
+             * @enum {string|null}
+             */
+            sect?: "sunni" | "shia" | "just_muslim" | "other" | "prefer_not_to_say" | null;
+            /**
+             * @description Null is "Not specified". For sunni: deobandi, barelvi, ahl_e_hadith_salafi or other. For shia: twelver, ismaili, bohra or other. For any other sect: only null
+             * @enum {string|null}
+             */
+            movement?: "deobandi" | "barelvi" | "ahl_e_hadith_salafi" | "twelver" | "ismaili" | "bohra" | "other" | null;
+            /**
+             * @description Null is "Not specified"
+             * @enum {string|null}
+             */
+            madhhab?: "hanafi" | "shafii" | "maliki" | "hanbali" | "jafari" | "other" | null;
+        };
+        MaritalStatusAndChildren: {
+            /** @enum {string|null} */
+            maritalStatus?: "never_married" | "divorced" | "widowed" | "annulled" | "divorce_in_progress" | null;
+            hasChildren?: boolean | null;
+            /** @description Only when hasChildren is true */
+            childrenLiveWithMe?: boolean | null;
+            /** @enum {string|null} */
+            futureChildren?: "want" | "dont_want" | "open" | null;
+            /**
+             * @description Private. Other users never see it
+             * @enum {string|null}
+             */
+            acceptPartnerWithChildren?: "yes" | "no" | "open" | null;
+        };
+        FamilyAndRelocation: {
+            /** @enum {string|null} */
+            familyRole?: "independent" | "family_input" | "joint_decision" | "family_leads" | null;
+            /** @enum {string|null} */
+            livingArrangement?: "separate_home" | "with_my_family" | "with_partners_family" | "flexible" | null;
+            /** @enum {string|null} */
+            relocation?: "willing" | "partner_must_relocate" | "either" | "open_to_discussing" | null;
+            /** @description Where the candidate would move to, or would accept the partner moving from. Empty means no limit. Needs an answer to relocation */
+            relocationCountries?: string[];
+        };
+        CareerAndLifestyle: {
+            /** @enum {string|null} */
+            careerPlan?: "continue_working" | "flexible" | "plan_to_stop" | "not_working" | null;
+            /** @enum {string|null} */
+            partnerCareer?: "continue" | "flexible" | "prefer_not_working" | "no_preference" | null;
+            /** @enum {string|null} */
+            marriageTimeline?: "within_6_months" | "6_to_12_months" | "1_to_2_years" | "not_sure" | null;
+            revert?: boolean | null;
+            /** @enum {string|null} */
+            smoking?: "never" | "occasionally" | "regularly" | "trying_to_quit" | null;
+        };
+        /**
+         * @description not_needed: the candidate made the profile. waiting: the candidate has not agreed yet. selfie_needed: agreed, but there is no selfie. complete: both are done
+         * @enum {string}
+         */
+        ConsentStatus: "not_needed" | "waiting" | "selfie_needed" | "complete";
+        Profile: {
+            basics: {
+                /** @example Hafsa */
+                firstName: string | null;
+                /** @example Khan */
+                lastName: string | null;
+                /** @enum {string} */
+                gender: "male" | "female";
+                /** @example 26 */
+                age: number;
+                nationalities: string[];
+                /** @example PK */
+                origin: string | null;
+                /**
+                 * @description Until the basics are saved, the country from sign-up
+                 * @example PK
+                 */
+                country: string | null;
+                city: {
+                    /** Format: uuid */
+                    id: string;
+                    /** @example Lahore */
+                    name: string;
+                } | null;
+            };
+            educationAndWork: {
+                educationLevel: components["schemas"]["ChosenOption"] | null;
+                fieldOfStudy: components["schemas"]["ChosenOption"] | null;
+                profession: components["schemas"]["ChosenOption"] | null;
+                jobTitle: string | null;
+            };
+            languagesAndHeight: {
+                languages: {
+                    /** Format: uuid */
+                    languageId: string;
+                    /** @example Urdu */
+                    name: string;
+                    /** @enum {string} */
+                    level: "basic" | "conversational" | "fluent" | "native";
+                }[];
+                /** @example 163 */
+                heightCm: number | null;
+            };
+            texts: components["schemas"]["Texts"];
+            religion: components["schemas"]["Religion"];
+            maritalStatusAndChildren: components["schemas"]["MaritalStatusAndChildren"];
+            familyAndRelocation: components["schemas"]["FamilyAndRelocation"];
+            careerAndLifestyle: components["schemas"]["CareerAndLifestyle"];
+            consentStatus: components["schemas"]["ConsentStatus"];
+            /** @description What is still needed before the profile can be submitted */
+            missing: ("firstName" | "nationalities" | "country" | "city" | "maritalStatus" | "sect" | "photo")[];
+            /** @description New texts that wait for a moderator. The sections above show what is live. Empty when nothing waits (M3-07) */
+            textsInReview: {
+                aboutMe?: string;
+                aboutMyFamily?: string;
+                lookingFor?: string;
+                jobTitle?: string;
+            };
+        };
+        /** @enum {string} */
+        PreferenceField: "maritalStatus" | "sect" | "movement" | "madhhab" | "practice" | "prayer" | "hijab" | "beard" | "halalDiet" | "revert" | "smoking" | "nationality" | "country" | "city" | "educationLevel" | "fieldOfStudy" | "profession" | "language" | "age" | "heightCm" | "livingArrangement" | "relocation" | "futureChildren" | "partnerCareer" | "existingChildren" | "familyRole" | "marriageTimeline";
+        /** @description For livingArrangement, relocation, futureChildren, partnerCareer, existingChildren, familyRole and marriageTimeline, send only the level: both people's own answers are compared. Only a man can prefer hijab, and only a woman beard */
+        PreferenceInput: {
+            /**
+             * @default preferred
+             * @enum {string}
+             */
+            level: "mandatory" | "preferred";
+            /** @description What is accepted, for fields with answers to choose from: the values from the profile section, such as "never" or "true", country codes, or option IDs. A first-level option includes everything under it. prefer_not_to_say is not allowed */
+            values?: string[];
+            /** @description Only for age (18 to 100) and heightCm (120 to 230). One side may be empty */
+            min?: number | null;
+            max?: number | null;
+        };
+        Preference: {
+            field: components["schemas"]["PreferenceField"];
+            /** @enum {string} */
+            level: "mandatory" | "preferred";
+            /** @description What is accepted, for fields with answers to choose from: the values from the profile section, such as "never" or "true", country codes, or option IDs. A first-level option includes everything under it. prefer_not_to_say is not allowed */
+            values?: string[];
+            /** @description Only for age (18 to 100) and heightCm (120 to 230). One side may be empty */
+            min?: number | null;
+            max?: number | null;
+        };
+        /** @description Like a preference, without a level. Send values, or min and max for age and heightCm */
+        SearchFilter: {
+            /** @enum {string} */
+            field: "age" | "heightCm" | "maritalStatus" | "sect" | "practice" | "prayer" | "hijab" | "beard" | "halalDiet" | "revert" | "smoking" | "nationality" | "country" | "city" | "educationLevel" | "fieldOfStudy" | "profession" | "language";
+            /** @description One accepted value is enough. A first-level option includes everything under it */
+            values?: string[];
+            min?: number | null;
+            max?: number | null;
+        };
+        /** @description "blurred" says which kind of cards these are */
+        SearchResult: {
+            /** @enum {boolean} */
+            blurred: false;
+            data: components["schemas"]["Card"][];
+            meta: components["schemas"]["PageMeta"];
+        } | {
+            /** @enum {boolean} */
+            blurred: true;
+            data: components["schemas"]["BlurredCard"][];
+            meta: components["schemas"]["PageMeta"];
+        };
+        /** @description All that an unverified user sees (M4-03) */
+        BlurredCard: {
+            /** @example 26 */
+            age: number;
+            /** @example Lahore */
+            city: string | null;
+            /** @example Teacher */
+            profession: string | null;
+        };
+        ShownPhoto: {
+            /**
+             * Format: uri
+             * @description Works for 15 minutes. Do not save it
+             */
+            url: string;
+            /** @description The link leads to a tiny copy. Show it large, so that it looks blurred (M4-03) */
+            blurred: boolean;
+        };
+        /** @description Hidden and unanswered questions are both null */
+        Card: {
+            /** Format: uuid */
+            id: string;
+            /** @example Hafsa */
+            firstName: string;
+            /** @example Khan */
+            lastName: string | null;
+            /** @example 26 */
+            age: number;
+            /** @example PK */
+            country: string | null;
+            /** @example Lahore */
+            city: string | null;
+            /** @example Teacher */
+            profession: string | null;
+            /** @description The first photo that this user may see */
+            photo: components["schemas"]["ShownPhoto"] | null;
+            /** @description Whether the person is in the user's shortlist (M4-14) */
+            shortlisted: boolean;
+        };
+        /** @description Ready sentences in English. There is never a score (M4-09, M4-10) */
+        Explanation: {
+            /** @description Matches first, then things to discuss, then differences. Can be empty */
+            points: {
+                /** @enum {string} */
+                result: "match" | "discuss" | "different";
+                field: components["schemas"]["PreferenceField"];
+                /** @example Hafsa is 28, which is in the age range you prefer. */
+                text: string;
+            }[];
+            /** @example You agree on most of what matters to you, and the rest may be worth a conversation. */
+            summary: string;
+        };
+        RecommendedCard: components["schemas"]["Card"] & {
+            explanation: components["schemas"]["Explanation"];
+        };
+        CloseMatchCard: components["schemas"]["RecommendedCard"] & {
+            /** @description The one Mandatory preference that is not met */
+            missed: {
+                /** @description Null when the user may not see that answer, or there is none */
+                field: components["schemas"]["PreferenceField"] | null;
+                /** @example Hafsa lives in Karachi, not in Lahore. */
+                text: string;
+            };
+        };
+        NotInterestedCard: components["schemas"]["Card"] & {
+            /**
+             * @description The name of the representative. Null for the candidate
+             * @example Farhan Ahmed
+             */
+            markedBy: string | null;
+            /** Format: date-time */
+            markedAt: string;
+        };
+        ShortlistCard: components["schemas"]["Card"] & {
+            /**
+             * @description The name of the representative. Null for the candidate
+             * @example Farhan Ahmed
+             */
+            addedBy: string | null;
+            /** Format: date-time */
+            addedAt: string;
+        };
+        /** @description Another candidate's profile, as this user may see it. Hidden and unanswered questions are both null, or an empty list (M4-04) */
+        CandidateProfile: {
+            /** Format: uuid */
+            id: string;
+            basics: {
+                /** @example Hafsa */
+                firstName: string;
+                /** @example Khan */
+                lastName: string | null;
+                /** @enum {string} */
+                gender: "male" | "female";
+                /** @example 26 */
+                age: number;
+                nationalities: string[];
+                /** @example PK */
+                origin: string | null;
+                /** @example PK */
+                country: string | null;
+                city: {
+                    /** Format: uuid */
+                    id: string;
+                    /** @example Lahore */
+                    name: string;
+                } | null;
+            };
+            educationAndWork: {
+                educationLevel: components["schemas"]["ChosenOption"] | null;
+                fieldOfStudy: components["schemas"]["ChosenOption"] | null;
+                profession: components["schemas"]["ChosenOption"] | null;
+                jobTitle: string | null;
+            };
+            languagesAndHeight: {
+                languages: {
+                    /** Format: uuid */
+                    languageId: string;
+                    /** @example Urdu */
+                    name: string;
+                    /** @enum {string} */
+                    level: "basic" | "conversational" | "fluent" | "native";
+                }[];
+                /** @example 163 */
+                heightCm: number | null;
+            };
+            texts: components["schemas"]["Texts"];
+            religion: components["schemas"]["Religion"];
+            maritalStatusAndChildren: {
+                /**
+                 * @description Show a label for divorce_in_progress
+                 * @enum {string|null}
+                 */
+                maritalStatus: "never_married" | "divorced" | "widowed" | "annulled" | "divorce_in_progress" | null;
+                hasChildren: boolean | null;
+                childrenLiveWithMe: boolean | null;
+                /** @enum {string|null} */
+                futureChildren: "want" | "dont_want" | "open" | null;
+            };
+            familyAndRelocation: components["schemas"]["FamilyAndRelocation"];
+            careerAndLifestyle: components["schemas"]["CareerAndLifestyle"];
+            /** @description Only the photos that this user may see, in the candidate's order */
+            photos: components["schemas"]["ShownPhoto"][];
+            /** @description Whether the person is in the user's shortlist (M4-14) */
+            shortlisted: boolean;
+        };
+        /**
+         * @description meets_mandatory is the default: only people who meet my Mandatory preferences
+         * @enum {string}
+         */
+        WhoCanInvite: "anyone_verified" | "meets_mandatory";
+        /**
+         * @description From most to least open. selected_users are the people on the one list of the candidate (M4-04)
+         * @enum {string}
+         */
+        Visibility: "verified_users" | "accepted_connections" | "selected_users" | "only_me";
+        /**
+         * @description private: only accepted connections. open: verified users who may also invite the candidate
+         * @enum {string}
+         */
+        PhoneVisibility: "private" | "open";
+        PhotoPrivacy: {
+            albumVisibility: components["schemas"]["Visibility"];
+            blurUntilAccepted: boolean;
+        };
+        /** @description residence is country and city together. existingChildren is both answers about existing children. When read, every field is there */
+        FieldVisibility: {
+            residence?: components["schemas"]["Visibility"];
+            existingChildren?: components["schemas"]["Visibility"];
+            nationalities?: components["schemas"]["Visibility"];
+            origin?: components["schemas"]["Visibility"];
+            education?: components["schemas"]["Visibility"];
+            profession?: components["schemas"]["Visibility"];
+            languages?: components["schemas"]["Visibility"];
+            height?: components["schemas"]["Visibility"];
+            aboutMe?: components["schemas"]["Visibility"];
+            aboutMyFamily?: components["schemas"]["Visibility"];
+            lookingFor?: components["schemas"]["Visibility"];
+            practice?: components["schemas"]["Visibility"];
+            prayer?: components["schemas"]["Visibility"];
+            hijab?: components["schemas"]["Visibility"];
+            beard?: components["schemas"]["Visibility"];
+            halalDiet?: components["schemas"]["Visibility"];
+            sect?: components["schemas"]["Visibility"];
+            movement?: components["schemas"]["Visibility"];
+            madhhab?: components["schemas"]["Visibility"];
+            maritalStatus?: components["schemas"]["Visibility"];
+            futureChildren?: components["schemas"]["Visibility"];
+            familyRole?: components["schemas"]["Visibility"];
+            livingArrangement?: components["schemas"]["Visibility"];
+            relocation?: components["schemas"]["Visibility"];
+            careerPlan?: components["schemas"]["Visibility"];
+            partnerCareer?: components["schemas"]["Visibility"];
+            marriageTimeline?: components["schemas"]["Visibility"];
+            revert?: components["schemas"]["Visibility"];
+            smoking?: components["schemas"]["Visibility"];
+        };
+        Privacy: {
+            whoCanInvite: components["schemas"]["WhoCanInvite"];
+            photos: components["schemas"]["PhotoPrivacy"];
+            firstNameOnly: boolean;
+            fields: components["schemas"]["FieldVisibility"];
+            phone: {
+                /** @example +923001234567 */
+                number: string;
+                visibility: components["schemas"]["PhoneVisibility"];
+                verified: boolean;
+            } | null;
+        };
+        Photo: {
+            /** Format: uuid */
+            id: string;
+            /**
+             * Format: uri
+             * @description Works for 15 minutes. Do not save it
+             */
+            url: string;
+            /** @description The stricter of the photo's own level and the album's */
+            visibility: components["schemas"]["Visibility"];
+            /**
+             * @description in_review: only you see it until a moderator approves it (M3-07)
+             * @enum {string}
+             */
+            status: "live" | "in_review";
+            /** @description Chosen as the main photo, and waiting for a moderator (M3-10) */
+            waitingAsMain: boolean;
+        };
+        IdentityDocument: {
+            /** @enum {string} */
+            type: "passport" | "national_id" | "driving_licence";
+            /**
+             * @description The country that issued it
+             * @example PK
+             */
+            country: string;
+        };
+        /** @enum {string} */
+        IdentityStatus: "not_submitted" | "pending" | "verified" | "resubmission_required" | "rejected" | "expired";
+        /** @enum {string} */
+        ApprovalStatus: "draft" | "pending" | "approved" | "rejected";
+        /**
+         * @description The last three are final, so the user can't send again
+         * @enum {string}
+         */
+        IdentityRejectReason: "document_expired" | "document_not_accepted" | "document_unclear" | "selfie_unclear" | "selfie_mismatch" | "details_mismatch" | "under_18" | "fake_document" | "already_used";
+        /** @enum {string} */
+        ProfileRejectReason: "photo_not_you" | "photo_face_unclear" | "photo_not_allowed" | "text_contact_details" | "text_caste_or_complexion" | "text_not_allowed" | "other";
+        /** @description A changed name, gender or date of birth that is not live yet. Null without one. A new date of birth is only named in "fields" (M3-10) */
+        IdentityChange: {
+            /**
+             * @description not_sent: the user must still submit it
+             * @enum {string}
+             */
+            status: "not_sent" | "in_review";
+            fields: ("firstName" | "lastName" | "gender" | "dateOfBirth")[];
+            /** @example Ali */
+            firstName: string;
+            /** @example Raza */
+            lastName: string | null;
+        } | null;
+        Review: {
+            identity: {
+                status: components["schemas"]["IdentityStatus"];
+                /** @description An officer still has to decide. A verified person stays verified during a later check (M3-01) */
+                inReview: boolean;
+                /** @description Null unless the newest check was rejected */
+                reason: components["schemas"]["IdentityRejectReason"] | null;
+                /** @description True when the user can't send again */
+                final: boolean;
+                /** Format: date */
+                documentExpiresOn: string | null;
+            };
+            profile: {
+                status: components["schemas"]["ApprovalStatus"];
+                /** @description Empty unless the profile was rejected */
+                reasons: components["schemas"]["ProfileRejectReason"][];
+                note: string | null;
+            };
+            /** @description Whether others can find the profile */
+            discoverable: boolean;
+            /** @description True when nothing is missing and there is something to send */
+            canSubmit: boolean;
+            identityChange: components["schemas"]["IdentityChange"];
+            /** @description The last 10 edits that a moderator rejected, newest first */
+            rejectedEdits: {
+                /** @enum {string} */
+                kind: "photo" | "text" | "main_photo";
+                /**
+                 * @description Null for a photo
+                 * @enum {string|null}
+                 */
+                field: "aboutMe" | "aboutMyFamily" | "lookingFor" | "jobTitle" | null;
+                reasons: components["schemas"]["ProfileRejectReason"][];
+                note: string | null;
+                /** Format: date-time */
+                decidedAt: string;
+            }[];
+        };
+        RepresentativeIdentity: {
+            document: components["schemas"]["IdentityDocument"] | null;
+            hasFront: boolean;
+            hasBack: boolean;
+            hasSelfie: boolean;
+            status: components["schemas"]["IdentityStatus"];
+            /** @description An officer still has to decide */
+            inReview: boolean;
+            /** @description Null unless the newest check was rejected */
+            reason: components["schemas"]["IdentityRejectReason"] | null;
+            final: boolean;
+            canSubmit: boolean;
+            /** Format: date */
+            documentExpiresOn: string | null;
+            identityChange: components["schemas"]["IdentityChange"];
+        };
+        /**
+         * @description first: a candidate's first check. change: other details. expiry: a new document
+         * @enum {string}
+         */
+        IdentityCheckKind: "first" | "representative" | "change" | "expiry";
+        IdentityCheckItem: {
+            /** Format: uuid */
+            id: string;
+            kind: components["schemas"]["IdentityCheckKind"];
+            /** @example Hafsa Khan */
+            name: string;
+            /** Format: date-time */
+            submittedAt: string;
+        };
+        /** @description For a representative, gender, dateOfBirth, candidateId and mainPhoto are null */
+        IdentityCheck: {
+            /** Format: uuid */
+            id: string;
+            kind: components["schemas"]["IdentityCheckKind"];
+            /** Format: date-time */
+            submittedAt: string;
+            /** Format: uuid */
+            candidateId: string | null;
+            /**
+             * Format: uuid
+             * @description The account of the representative. Null for a candidate
+             */
+            representativeId: string | null;
+            document: components["schemas"]["IdentityDocument"];
+            images: {
+                /** Format: uri */
+                front: string;
+                /**
+                 * Format: uri
+                 * @description Null for a passport
+                 */
+                back: string | null;
+                /** Format: uri */
+                selfie: string;
+                /** Format: uri */
+                mainPhoto: string | null;
+            };
+            /** @example Hafsa */
+            firstName: string;
+            /** @example Khan */
+            lastName: string | null;
+            /** @enum {string|null} */
+            gender: "male" | "female" | null;
+            /** Format: date */
+            dateOfBirth: string | null;
+            /** @description The verified details that are live now, for the kind change. Otherwise null */
+            current: {
+                firstName: string;
+                lastName: string | null;
+                /** @enum {string|null} */
+                gender: "male" | "female" | null;
+                /** Format: date */
+                dateOfBirth: string | null;
+            } | null;
+        };
+        /** @enum {string} */
+        ProfileReviewKind: "profile" | "photo" | "text" | "main_photo";
+        ProfileReviewItem: {
+            /** Format: uuid */
+            id: string;
+            kind: components["schemas"]["ProfileReviewKind"];
+            /** @example Hafsa Khan */
+            name: string;
+            /** Format: date-time */
+            submittedAt: string;
+        };
+        /** @description For the kind profile, "photos" has every photo and "profile" is filled in. For photo and main_photo, "photos" has only the new one. For text, "edit" is filled in */
+        ProfileReview: {
+            /** Format: uuid */
+            id: string;
+            kind: components["schemas"]["ProfileReviewKind"];
+            /** Format: uuid */
+            candidateId: string;
+            /** @description Send it back when you approve */
+            version: string;
+            /** Format: uri */
+            selfieUrl: string;
+            photos: {
+                /** Format: uuid */
+                id: string;
+                /** Format: uri */
+                url: string;
+            }[];
+            profile: components["schemas"]["Profile"] | null;
+            edit: {
+                /** @enum {string} */
+                field: "aboutMe" | "aboutMyFamily" | "lookingFor" | "jobTitle";
+                newText: string;
+                liveText: string | null;
+            } | null;
+            /** @description Parts of the texts that may break a rule. The moderator decides */
+            flags: {
+                /** @enum {string} */
+                field: "aboutMe" | "aboutMyFamily" | "lookingFor" | "jobTitle";
+                /** @enum {string} */
+                rule: "complexion" | "caste";
+                /** @example fair girl */
+                text: string;
+            }[];
+        };
+        AdminUserItem: {
+            /**
+             * Format: uuid
+             * @description The ID of the account
+             */
+            id: string;
+            /**
+             * Format: email
+             * @example hafsa@example.com
+             */
+            email: string;
+            /** @enum {string|null} */
+            type: "candidate" | "representative" | null;
+            /** @example Hafsa */
+            firstName: string | null;
+            /** @example Khan */
+            lastName: string | null;
+            /**
+             * @description M7 adds more
+             * @enum {string}
+             */
+            state: "active" | "deleted";
+        };
+        /** @description Only one of "candidate" and "representative" is filled in, or neither */
+        AdminUser: components["schemas"]["AdminUserItem"] & {
+            /** Format: date-time */
+            createdAt: string;
+            /** @example PK */
+            country: string | null;
+            candidate: {
+                /** Format: uuid */
+                id: string;
+                /** @enum {string} */
+                gender: "male" | "female";
+                /** @example 26 */
+                age: number;
+                /** @example Lahore */
+                city: string | null;
+                verificationStatus: components["schemas"]["IdentityStatus"];
+                approvalStatus: components["schemas"]["ApprovalStatus"];
+                discoverable: boolean;
+                /** @description Those who are waiting or active */
+                representatives: {
+                    /** Format: uuid */
+                    accountId: string;
+                    /** @example Farhan */
+                    firstName: string;
+                    /** @example Ahmed */
+                    lastName: string | null;
+                    role: components["schemas"]["RepresentativeRole"];
+                    relationship: components["schemas"]["Relationship"];
+                    /** @enum {string} */
+                    status: "waiting" | "active";
+                }[];
+            } | null;
+            representative: {
+                verificationStatus: components["schemas"]["IdentityStatus"];
+                /** @description Null when they manage no profile */
+                candidate: {
+                    /** Format: uuid */
+                    id: string;
+                    /**
+                     * Format: uuid
+                     * @description Null for a draft
+                     */
+                    accountId: string | null;
+                    /** @example Ali */
+                    firstName: string;
+                    role: components["schemas"]["RepresentativeRole"];
+                    relationship: components["schemas"]["Relationship"];
+                } | null;
+            } | null;
+        };
+        /**
+         * @description What the representative is to the candidate
+         * @enum {string}
+         */
+        Relationship: "father" | "mother" | "brother" | "sister" | "uncle" | "aunt" | "grandparent" | "guardian" | "other_relative" | "friend";
+        /** @enum {string} */
+        RepresentativeRole: "full_manager" | "assistant" | "wali";
+        /**
+         * @description send_messages needs read_conversations
+         * @enum {string}
+         */
+        RepresentativePermission: "edit_profile" | "upload_photos" | "browse" | "shortlist" | "send_invitations" | "send_messages" | "read_conversations";
+        Representative: {
+            /** Format: uuid */
+            id: string;
+            /**
+             * @description Null while the link is open
+             * @example Farhan Ahmed
+             */
+            name: string | null;
+            relationship: components["schemas"]["Relationship"] | null;
+            role: components["schemas"]["RepresentativeRole"];
+            permissions: components["schemas"]["RepresentativePermission"][];
+            /**
+             * @description invited: the link is open. waiting: the candidate must confirm. active: has access
+             * @enum {string}
+             */
+            status: "invited" | "waiting" | "active";
+        };
+        ShareLink: {
+            /**
+             * Format: uri
+             * @example https://ejaab.app/link/token
+             */
+            url: string;
+            /**
+             * Format: date-time
+             * @description 14 days from now
+             */
+            expiresAt: string;
+        };
+        LinkView: {
+            /**
+             * @description consent: a representative made a profile for this person. representative: a candidate asks this person to help
+             * @enum {string}
+             */
+            kind: "consent" | "representative";
+            /** @example Ali */
+            candidateFirstName: string;
+            /**
+             * @description Only for kind consent
+             * @example Farhan Ahmed
+             */
+            representativeName?: string;
+            /** @description Only for kind consent */
+            relationship?: components["schemas"]["Relationship"];
+            /** @description Only for kind representative */
+            role?: components["schemas"]["RepresentativeRole"];
+        };
+        HistoryEntry: {
+            /** Format: date-time */
+            at: string;
+            by: {
+                /**
+                 * @description Empty for a candidate who has not saved their name yet
+                 * @example Farhan Ahmed
+                 */
+                name: string;
+                isCandidate: boolean;
+            };
+            /** @enum {string} */
+            action: "profile_changed" | "preferences_changed" | "photo_added" | "photo_removed" | "photos_reordered" | "id_document_changed" | "representative_invited" | "representative_added" | "representative_removed" | "role_changed" | "profile_submitted";
+            /** @description Which answers changed, without the old and new values. The names are those in GET /api/v1/profile (dateOfBirth for the age), or for preferences_changed the field of the preference. Empty for the other actions */
+            fields: string[];
+        };
+        /** @description Null for candidates, and until a representative has saved their name */
+        AccountRepresentative: {
+            /** @example Farhan */
+            firstName: string;
+            /** @example Ahmed */
+            lastName: string | null;
+            /** @description Null when they manage no profile. While status is waiting, there is no access yet */
+            candidate: {
+                /** @example Ali */
+                firstName: string;
+                relationship: components["schemas"]["Relationship"];
+                role: components["schemas"]["RepresentativeRole"];
+                permissions: components["schemas"]["RepresentativePermission"][];
+                /** @enum {string} */
+                status: "waiting" | "active";
+                consentStatus: components["schemas"]["ConsentStatus"];
+            } | null;
+        } | null;
+        LoginTokens: {
+            /** @description A JWT that lasts 15 minutes */
+            accessToken: string;
+            /** @description Lasts 90 days, and 90 days again each time it is used to refresh */
+            refreshToken: string;
+        };
+        Setting: {
+            /** @example open_markets */
+            key: string;
+            /** @example PK */
+            value: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        /**
+         * @description More actions are added as features are built
+         * @enum {string}
+         */
+        AuditAction: "logged_in" | "admin_added" | "admin_role_changed" | "admin_removed" | "setting_changed" | "option_added" | "option_changed" | "identity_viewed" | "identity_approved" | "identity_rejected" | "selfie_viewed" | "profile_approved" | "profile_rejected" | "user_viewed";
+        AuditEntry: {
+            /** Format: uuid */
+            id: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** @description Who did it. Removed admins are still shown */
+            admin: {
+                /** Format: uuid */
+                id: string;
+                /**
+                 * Format: email
+                 * @example sana@example.com
+                 */
+                email: string;
+            };
+            action: components["schemas"]["AuditAction"];
+            /**
+             * @description What was changed, such as the other admin's email or the setting's key
+             * @example omar@example.com
+             */
+            target: string | null;
+            /** @example moderator */
+            oldValue: string | null;
+            /** @example support */
+            newValue: string | null;
+        };
+        Admin: {
+            /** Format: uuid */
+            id: string;
+            /**
+             * Format: email
+             * @example omar@example.com
+             */
+            email: string;
+            role: components["schemas"]["AdminRole"];
+        };
+        PageMeta: {
+            /** @example 1 */
+            page: number;
+            /** @example 3 */
+            pageSize: number;
+            /** @example 3 */
+            total: number;
+        };
+        /**
+         * @example support
+         * @enum {string}
+         */
+        AdminRole: "super_admin" | "admin" | "senior_moderator" | "moderator" | "verification_officer" | "support";
+        /**
+         * @description "warn_users" includes 7-day restrictions, and "ban_users" includes 30-day suspensions
+         * @enum {string}
+         */
+        AdminPermission: "view_id_documents" | "review_identity" | "review_profiles" | "view_reported_chats" | "view_sect_reports" | "warn_users" | "ban_users" | "review_appeals" | "view_user_activity" | "view_users" | "open_safety_archive" | "manage_settings" | "manage_option_lists" | "hard_delete" | "manage_admins" | "view_audit_log";
         Error: {
             /** @example 404 */
             statusCode: number;
@@ -332,6 +2996,70 @@ export interface components {
                 "application/json": components["schemas"]["Error"];
             };
         };
+        /** @description The admin token is missing, unknown, logged out or over 12 hours old, or the admin was removed. It can't be renewed: go back to the login */
+        AdminNotLoggedIn: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                /**
+                 * @example {
+                 *       "statusCode": 401,
+                 *       "message": "Please log in again.",
+                 *       "errors": []
+                 *     }
+                 */
+                "application/json": components["schemas"]["Error"];
+            };
+        };
+        /** @description The admin's role does not have the permission this needs */
+        AdminNotAllowed: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                /**
+                 * @example {
+                 *       "statusCode": 403,
+                 *       "message": "You do not have permission to do this.",
+                 *       "errors": []
+                 *     }
+                 */
+                "application/json": components["schemas"]["Error"];
+            };
+        };
+        /** @description No current admin has this ID */
+        AdminNotFound: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                /**
+                 * @example {
+                 *       "statusCode": 404,
+                 *       "message": "Admin not found.",
+                 *       "errors": []
+                 *     }
+                 */
+                "application/json": components["schemas"]["Error"];
+            };
+        };
+        /** @description This is your own admin account */
+        OwnAdminAccount: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                /**
+                 * @example {
+                 *       "statusCode": 409,
+                 *       "message": "You cannot change or remove yourself. Please ask another Super Admin.",
+                 *       "errors": []
+                 *     }
+                 */
+                "application/json": components["schemas"]["Error"];
+            };
+        };
         /** @description Something went wrong on the server */
         ServerError: {
             headers: {
@@ -376,6 +3104,86 @@ export interface components {
                  * @example {
                  *       "statusCode": 503,
                  *       "message": "We could not send the email. Please try again.",
+                 *       "errors": []
+                 *     }
+                 */
+                "application/json": components["schemas"]["Error"];
+            };
+        };
+        /** @description A candidate has not saved gender and date of birth yet, or a representative manages no profile */
+        NoProfile: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                /**
+                 * @example {
+                 *       "statusCode": 409,
+                 *       "message": "There is no profile yet.",
+                 *       "errors": []
+                 *     }
+                 */
+                "application/json": components["schemas"]["Error"];
+            };
+        };
+        /** @description The representative's role does not allow this */
+        NoPermission: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                /**
+                 * @example {
+                 *       "statusCode": 403,
+                 *       "message": "You do not have permission to do this.",
+                 *       "errors": []
+                 *     }
+                 */
+                "application/json": components["schemas"]["Error"];
+            };
+        };
+        /** @description A representative tried this */
+        OnlyCandidate: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                /**
+                 * @example {
+                 *       "statusCode": 403,
+                 *       "message": "Only the candidate can change this.",
+                 *       "errors": []
+                 *     }
+                 */
+                "application/json": components["schemas"]["Error"];
+            };
+        };
+        /** @description Always the same answer, whether the person blocked, rejected or hid from the user, hid or deleted the profile, or never existed (M4-04) */
+        NotAvailable: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                /**
+                 * @example {
+                 *       "statusCode": 404,
+                 *       "message": "This profile is no longer available to you.",
+                 *       "errors": []
+                 *     }
+                 */
+                "application/json": components["schemas"]["Error"];
+            };
+        };
+        /** @description For invitations, messages, images and full profiles (M5 and M6). For a representative who is verified while the candidate is not, the message is "The candidate must verify their identity first." (M3-12) */
+        NotVerified: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                /**
+                 * @example {
+                 *       "statusCode": 403,
+                 *       "message": "Please verify your identity first.",
                  *       "errors": []
                  *     }
                  */
@@ -543,16 +3351,173 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        /** @description A JWT that lasts 15 minutes */
-                        accessToken: string;
-                        /** @description Lasts 90 days, and 90 days again each time it is used to refresh */
-                        refreshToken: string;
-                    };
+                    "application/json": components["schemas"]["LoginTokens"];
                 };
             };
             400: components["responses"]["BadRequest"];
             500: components["responses"]["ServerError"];
+        };
+    };
+    logInWithGoogle: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description The signed proof that Google gives the app */
+                    idToken: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Logged in */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LoginTokens"];
+                };
+            };
+            /** @description The proof is missing, expired, or not made by Google for our app */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "message": "Please check the details you entered.",
+                     *       "errors": [
+                     *         {
+                     *           "field": "idToken",
+                     *           "message": "Google sign-in did not work. Please try again."
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Google does not control this email address (for example Yahoo), or the account belongs to a different Google account. Offer the emailed code */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "Please log in with a code sent to your email instead.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+            /** @description Google can't be reached, or is not set up on this server */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "message": "Google sign-in is not available right now. Please try again or use your email.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    logInWithApple: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description The signed proof that Apple gives the app */
+                    idToken: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Logged in */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LoginTokens"];
+                };
+            };
+            /** @description The proof is missing, expired, or not made by Apple for our app */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "message": "Please check the details you entered.",
+                     *       "errors": [
+                     *         {
+                     *           "field": "idToken",
+                     *           "message": "Apple sign-in did not work. Please try again."
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Apple sent no verified email at the first sign-in, or the account belongs to a different Apple account. Offer the emailed code */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "Please log in with a code sent to your email instead.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+            /** @description Apple can't be reached, or is not set up on this server */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "message": "Apple sign-in is not available right now. Please try again or use your email.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
         };
     };
     refreshAccessToken: {
@@ -668,6 +3633,14 @@ export interface operations {
                              */
                             dateOfBirth: string;
                         } | null;
+                        representative: components["schemas"]["AccountRepresentative"];
+                        /**
+                         * @description Null until the user has answered
+                         * @example true
+                         */
+                        analyticsConsent: boolean | null;
+                        /** @description Who must still verify their identity before invitations, messages, images and full profiles. Empty: no limit. A representative sees "candidate" only while they have access to that profile. While "type" is null, it is "candidate" (M3-12) */
+                        verificationNeeded: ("candidate" | "representative")[];
                     };
                 };
             };
@@ -700,7 +3673,7 @@ export interface operations {
             };
             400: components["responses"]["BadRequest"];
             401: components["responses"]["NotLoggedIn"];
-            /** @description The user has saved candidate details, so they cannot become a representative */
+            /** @description The user has saved candidate details, or their name as a representative, so they cannot change the type */
             409: {
                 headers: {
                     [name: string]: unknown;
@@ -791,6 +3764,11 @@ export interface operations {
                      * @example 2000-05-31
                      */
                     dateOfBirth: string;
+                    /**
+                     * @description True after the user saw the warning. See the 409 (M3-09)
+                     * @default false
+                     */
+                    confirmed?: boolean;
                 };
             };
         };
@@ -824,7 +3802,7 @@ export interface operations {
                 };
             };
             401: components["responses"]["NotLoggedIn"];
-            /** @description The user is a representative, or has not chosen a type */
+            /** @description A verified name, gender or date of birth needs a new check: "errors" has the field confirmed. Show its message as a question, and send the request again with confirmed true. The change then waits (M3-10). While an officer is checking, the message is "We are checking your identity. You can change this afterwards." Or the user is not a candidate ("Only a candidate can add these details."). */
             409: {
                 headers: {
                     [name: string]: unknown;
@@ -833,7 +3811,3251 @@ export interface operations {
                     /**
                      * @example {
                      *       "statusCode": 409,
-                     *       "message": "Only a candidate can add these details.",
+                     *       "message": "Please confirm this change.",
+                     *       "errors": [
+                     *         {
+                     *           "field": "confirmed",
+                     *           "message": "Changing this requires identity verification again."
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    setAnalyticsConsent: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    allowed: boolean;
+                };
+            };
+        };
+        responses: {
+            /** @description Saved. It replaces the earlier answer */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    getOptionList: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Which list */
+                list: components["schemas"]["OptionListName"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The options */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["Option"][];
+                        meta: components["schemas"]["PageMeta"];
+                    };
+                };
+            };
+            401: components["responses"]["NotLoggedIn"];
+            /** @description No list has this name */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "message": "Not found.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    getProfile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The profile */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Profile"];
+                };
+            };
+            401: components["responses"]["NotLoggedIn"];
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    setBasics: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Basics"] & {
+                    /**
+                     * @description True after the user saw the warning. See the 409 (M3-09)
+                     * @default false
+                     */
+                    confirmed?: boolean;
+                };
+            };
+        };
+        responses: {
+            /** @description Saved */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["NoPermission"];
+            /** @description A verified name, gender or date of birth needs a new check: "errors" has the field confirmed. Show its message as a question, and send the request again with confirmed true. The change then waits (M3-10). While an officer is checking, the message is "We are checking your identity. You can change this afterwards." Or there is no profile yet ("There is no profile yet."). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "Please confirm this change.",
+                     *       "errors": [
+                     *         {
+                     *           "field": "confirmed",
+                     *           "message": "Changing this requires identity verification again."
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    setEducationAndWork: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EducationAndWork"];
+            };
+        };
+        responses: {
+            /** @description Saved. On an approved profile a suspicious job title waits for a moderator. See "textsInReview" in GET /api/v1/profile (M3-07) */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["NoPermission"];
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    setLanguagesAndHeight: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LanguagesAndHeight"];
+            };
+        };
+        responses: {
+            /** @description Saved */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["NoPermission"];
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    setTexts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Texts"];
+            };
+        };
+        responses: {
+            /** @description Saved. On an approved profile a suspicious texts waits for a moderator. See "textsInReview" in GET /api/v1/profile (M3-07) */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["NoPermission"];
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    setReligion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Religion"];
+            };
+        };
+        responses: {
+            /** @description Saved */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["NoPermission"];
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    setMaritalStatusAndChildren: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MaritalStatusAndChildren"];
+            };
+        };
+        responses: {
+            /** @description Saved */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["NoPermission"];
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    setFamilyAndRelocation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FamilyAndRelocation"];
+            };
+        };
+        responses: {
+            /** @description Saved */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["NoPermission"];
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    setCareerAndLifestyle: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CareerAndLifestyle"];
+            };
+        };
+        responses: {
+            /** @description Saved */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["NoPermission"];
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    listPreferences: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Every preference, on page 1 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["Preference"][];
+                        /**
+                         * @description How many preferences can be Mandatory. Admins can change it
+                         * @example 5
+                         */
+                        maxMandatory: number;
+                        meta: components["schemas"]["PageMeta"];
+                    };
+                };
+            };
+            401: components["responses"]["NotLoggedIn"];
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    setPreference: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description What the preference is about */
+                field: components["schemas"]["PreferenceField"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PreferenceInput"];
+            };
+        };
+        responses: {
+            /** @description Saved */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["NoPermission"];
+            /** @description No such field */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "message": "Not found.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Too many Mandatory preferences, there is no profile yet ("There is no profile yet."), or the user has not answered this question about themselves ("Please answer this question about yourself first.") */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "You already have 5 Mandatory preferences. Please change one to Preferred first.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    deletePreference: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description What the preference is about */
+                field: components["schemas"]["PreferenceField"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Removed, or there was none */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["NoPermission"];
+            /** @description No such field */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "message": "Not found.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    previewMandatory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description What the preference is about */
+                field: components["schemas"]["PreferenceField"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PreferenceInput"];
+            };
+        };
+        responses: {
+            /** @description The effect in words, never a number */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description How many profiles it would hide. unknown: there are too few people to say, so show nothing
+                         * @enum {string}
+                         */
+                        effect: "few" | "some" | "most" | "unknown";
+                        /** @description True when few people would remain. Suggest Preferred */
+                        suggestPreferred: boolean;
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["NoPermission"];
+            /** @description No such field */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "message": "Not found.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description The user has not answered this question about themselves, or there is no profile yet ("There is no profile yet.") */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "Please answer this question about yourself first.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    getPrivacy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The settings */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Privacy"];
+                };
+            };
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["OnlyCandidate"];
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    setWhoCanInvite: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    whoCanInvite: components["schemas"]["WhoCanInvite"];
+                };
+            };
+        };
+        responses: {
+            /** @description Saved */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["OnlyCandidate"];
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    setPhotoPrivacy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PhotoPrivacy"];
+            };
+        };
+        responses: {
+            /** @description Saved */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["OnlyCandidate"];
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    setFieldVisibility: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FieldVisibility"];
+            };
+        };
+        responses: {
+            /** @description Saved */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["OnlyCandidate"];
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    setNamePrivacy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    firstNameOnly: boolean;
+                };
+            };
+        };
+        responses: {
+            /** @description Saved */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["OnlyCandidate"];
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    listSelectedUsers: {
+        parameters: {
+            query?: {
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One page of people */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["Card"][];
+                        meta: components["schemas"]["PageMeta"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            /** @description Not verified ("Please verify your identity first." or "The candidate must verify their identity first."), or a representative tried this */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "message": "Only the candidate can change this.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+            /** @description The photo storage does not answer */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "message": "Photos are not available right now. Please try again.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    selectUser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The candidate, from a card */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Added, or already selected */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["NotLoggedIn"];
+            /** @description Not verified ("Please verify your identity first." or "The candidate must verify their identity first."), or a representative tried this */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "message": "Only the candidate can change this.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            404: components["responses"]["NotAvailable"];
+            /** @description 100 people are selected, or there is no profile yet ("There is no profile yet.") */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "You can select up to 100 people. Please remove one first.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    unselectUser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The candidate, from a card */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Removed, or not selected */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["NotLoggedIn"];
+            /** @description Not verified ("Please verify your identity first." or "The candidate must verify their identity first."), or a representative tried this */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "message": "Only the candidate can change this.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    setPhone: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /**
+                     * @description With + and the country code
+                     * @example +923001234567
+                     */
+                    number: string;
+                    visibility: components["schemas"]["PhoneVisibility"];
+                };
+            };
+        };
+        responses: {
+            /** @description Saved */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["OnlyCandidate"];
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    deletePhone: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Removed, or there was none */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["OnlyCandidate"];
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    startPhoneVerification: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The link */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uri */
+                        url: string;
+                        /**
+                         * Format: date-time
+                         * @description 30 minutes from now
+                         */
+                        expiresAt: string;
+                    };
+                };
+            };
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["OnlyCandidate"];
+            /** @description No number is saved, or there is no profile yet ("There is no profile yet.") */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "Please add your phone number first.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description More than 10 tries in 24 hours */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 429,
+                     *       "message": "Too many tries today. Please try again tomorrow.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+            /** @description WhatsApp is not set up on this server */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "message": "WhatsApp verification is not available right now.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    listPhotos: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Every photo, on page 1 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["Photo"][];
+                        meta: components["schemas"]["PageMeta"];
+                    };
+                };
+            };
+            401: components["responses"]["NotLoggedIn"];
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+            /** @description The file storage is not set up or does not answer */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "message": "Photos are not available right now. Please try again.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    addPhoto: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "image/jpeg": string;
+            };
+        };
+        responses: {
+            /** @description Added as the last photo */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Photo"];
+                };
+            };
+            /** @description Not a JPEG, or too big or too small */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "message": "Please check the details you entered.",
+                     *       "errors": [
+                     *         {
+                     *           "field": "photo",
+                     *           "message": "Please choose a JPEG photo of up to 3 MB, at least 400 pixels wide and high."
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["NoPermission"];
+            /** @description Too many photos (admins can change the limit), or there is no profile yet ("There is no profile yet.") */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "You can have up to 16 photos. Please remove one first.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description 30 photos were added in 24 hours */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 429,
+                     *       "message": "Too many photos today. Please try again tomorrow.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+            /** @description The file storage is not set up or does not answer */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "message": "Photos are not available right now. Please try again.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    orderPhotos: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    ids: string[];
+                    /**
+                     * @description True after the user saw the warning. See the 409 (M3-09)
+                     * @default false
+                     */
+                    confirmed?: boolean;
+                };
+            };
+        };
+        responses: {
+            /** @description Saved */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["NoPermission"];
+            /** @description Another main photo on an approved profile: "errors" has the field confirmed. Show its message as a question, and send the request again with confirmed true. A moderator then looks at it first (M3-10). Or the photo is still being checked ("We are still checking this photo."), or there is no profile yet ("There is no profile yet."). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "Please confirm this change.",
+                     *       "errors": [
+                     *         {
+                     *           "field": "confirmed",
+                     *           "message": "We check a new main photo first. Until then, your current one stays."
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    deletePhoto: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The photo */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Removed */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["NoPermission"];
+            /** @description The profile has no photo with this ID */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "message": "Photo not found.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description The main photo or the only photo of an approved profile ("Your profile needs at least one photo.", M3-05), or there is no profile yet ("There is no profile yet.") */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "Please choose another main photo first.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    setPhotoVisibility: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The photo */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /**
+                     * @description Null follows the album
+                     * @enum {string|null}
+                     */
+                    visibility: "verified_users" | "accepted_connections" | "selected_users" | "only_me" | null;
+                };
+            };
+        };
+        responses: {
+            /** @description Saved */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["OnlyCandidate"];
+            /** @description The profile has no photo with this ID */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "message": "Photo not found.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    getReview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The state of both reviews */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Review"];
+                };
+            };
+            401: components["responses"]["NotLoggedIn"];
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    submitProfile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Sent */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Something is missing. "errors" has one entry for each missing thing: a name from "missing" in the profile, or document, front, back, selfie or consent */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "message": "Please check the details you entered.",
+                     *       "errors": [
+                     *         {
+                     *           "field": "selfie",
+                     *           "message": "This is still needed."
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["NoPermission"];
+            /** @description Nothing to send, a final rejection ("Your identity could not be verified. Please contact support."), or no profile ("There is no profile yet.") */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "There is nothing to submit.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    cancelIdentityChange: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Cancelled */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["NoPermission"];
+            /** @description There is no change, no profile, or an officer is checking it now ("We are checking your identity. You can change this afterwards.") */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "There is no change to cancel.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    getIdentity: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description What is there */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        document: components["schemas"]["IdentityDocument"] | null;
+                        hasFront: boolean;
+                        hasBack: boolean;
+                        hasSelfie: boolean;
+                    };
+                };
+            };
+            401: components["responses"]["NotLoggedIn"];
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    setIdentityDocument: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IdentityDocument"];
+            };
+        };
+        responses: {
+            /** @description Saved */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["NoPermission"];
+            /** @description An officer is checking the identity, it is already verified ("Your identity is already verified."), the rejection was final ("Your identity could not be verified. Please contact support."), or there is no profile yet ("There is no profile yet."). (M3-01) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "We are checking your identity. You can change this afterwards.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    setIdentityImage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A passport has no back */
+                kind: "front" | "back" | "selfie";
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "image/jpeg": string;
+            };
+        };
+        responses: {
+            /** @description Saved */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not a JPEG, or too big or too small */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "message": "Please check the details you entered.",
+                     *       "errors": [
+                     *         {
+                     *           "field": "image",
+                     *           "message": "Please take the picture again."
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            401: components["responses"]["NotLoggedIn"];
+            /** @description A representative sent a selfie, or may not edit the profile ("You do not have permission to do this.") */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "message": "Only the candidate can take the selfie.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description No such kind of image */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "message": "Not found.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description No document was chosen, a passport has no back, or there is no profile yet ("There is no profile yet."). From M3-01 on, also the three messages of /api/v1/identity/document */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "Please choose your document first.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description 30 images were sent in 24 hours */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 429,
+                     *       "message": "Too many pictures today. Please try again tomorrow.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+            /** @description The file storage is not set up or does not answer */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "message": "This is not available right now. Please try again.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    setRepresentativeName: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @example Farhan */
+                    firstName: string;
+                    /**
+                     * @description Null when the person has only one name
+                     * @example Ahmed
+                     */
+                    lastName?: string | null;
+                    /**
+                     * @description True after the user saw the warning. See the 409 (M3-09)
+                     * @default false
+                     */
+                    confirmed?: boolean;
+                };
+            };
+        };
+        responses: {
+            /** @description Saved */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            /** @description A verified name, gender or date of birth needs a new check: "errors" has the field confirmed. Show its message as a question, and send the request again with confirmed true. The change then waits (M3-10). While an officer is checking, the message is "We are checking your identity. You can change this afterwards." Or the user is not a representative ("Only a representative can do this."). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "Please confirm this change.",
+                     *       "errors": [
+                     *         {
+                     *           "field": "confirmed",
+                     *           "message": "Changing this requires identity verification again."
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    getOwnIdentity: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description What is there, and its state */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RepresentativeIdentity"];
+                };
+            };
+            401: components["responses"]["NotLoggedIn"];
+            /** @description The user is not a representative */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "Only a representative can do this.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    setOwnIdentityDocument: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IdentityDocument"];
+            };
+        };
+        responses: {
+            /** @description Saved */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            /** @description Not a representative, or it can not be changed now ("We are checking your identity. You can change this afterwards." or "Your identity is already verified.") */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "Only a representative can do this.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    setOwnIdentityImage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A passport has no back */
+                kind: "front" | "back" | "selfie";
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "image/jpeg": string;
+            };
+        };
+        responses: {
+            /** @description Saved */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not a JPEG, or too big or too small */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "message": "Please check the details you entered.",
+                     *       "errors": [
+                     *         {
+                     *           "field": "image",
+                     *           "message": "Please take the picture again."
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            401: components["responses"]["NotLoggedIn"];
+            /** @description No such kind of image */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "message": "Not found.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description No document was chosen, a passport has no back, the user is not a representative, or it can not be changed now */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "Please choose your document first.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description 30 images were sent in 24 hours */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 429,
+                     *       "message": "Too many pictures today. Please try again tomorrow.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+            /** @description Something this needs is not set up or does not answer */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "message": "This is not available right now. Please try again.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    submitOwnIdentity: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Sent */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Something is missing. "errors" has one entry for each missing thing: document, front, back or selfie */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "message": "Please check the details you entered.",
+                     *       "errors": [
+                     *         {
+                     *           "field": "selfie",
+                     *           "message": "This is still needed."
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            401: components["responses"]["NotLoggedIn"];
+            /** @description No name saved yet, not a representative, nothing to send ("There is nothing to submit."), or a final rejection ("Your identity could not be verified. Please contact support.") */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "Please add your own name first.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    cancelOwnNameChange: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Cancelled */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["NotLoggedIn"];
+            /** @description There is no change, the user is not a representative, or an officer is checking it now ("We are checking your identity. You can change this afterwards.") */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "There is no change to cancel.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    createDraft: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @example Ali */
+                    firstName: string;
+                    /**
+                     * @description Null when the person has only one name
+                     * @example Ahmed
+                     */
+                    lastName?: string | null;
+                    /** @enum {string} */
+                    gender: "male" | "female";
+                    /**
+                     * Format: date
+                     * @description At least 18 years ago
+                     * @example 2000-05-31
+                     */
+                    dateOfBirth: string;
+                    /** @example PK */
+                    country: string;
+                    relationship: components["schemas"]["Relationship"];
+                };
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            /** @description The user already manages a profile, has not saved their own name ("Please add your own name first."), or is not a representative ("Only a representative can do this.") */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "You already manage a profile.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    cancelDraft: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Cancelled */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["NotLoggedIn"];
+            /** @description The candidate has joined, there is no draft ("There is no profile yet."), or the user is not a representative ("Only a representative can do this.") */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "Only the candidate can do this now.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    correctDraft: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    gender?: "male" | "female";
+                    /**
+                     * Format: date
+                     * @description At least 18 years ago
+                     * @example 2000-05-31
+                     */
+                    dateOfBirth?: string;
+                    relationship?: components["schemas"]["Relationship"];
+                };
+            };
+        };
+        responses: {
+            /** @description Saved */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            /** @description The candidate has joined, there is no draft ("There is no profile yet."), or the user is not a representative ("Only a representative can do this.") */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "Only the candidate can do this now.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    createConsentLink: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: email */
+                    email?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description The link, which is shown only once */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShareLink"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            /** @description There is no draft, or the candidate already joined. For an account that is not a representative the message is "Only a representative can do this." */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "There is no draft that needs consent.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description 5 links were made in 24 hours */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 429,
+                     *       "message": "Too many links today. Please try again tomorrow.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["EmailNotSent"];
+        };
+    };
+    viewLink: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description The last part of the link */
+                    token: string;
+                };
+            };
+        };
+        responses: {
+            /** @description What to show before the user answers */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LinkView"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            /** @description The link was used, replaced or cancelled, or is over 14 days old */
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 410,
+                     *       "message": "This link no longer works. Please ask for a new one.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    acceptLink: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description The last part of the link */
+                    token: string;
+                    agreed?: boolean;
+                    relationship?: components["schemas"]["Relationship"];
+                };
+            };
+        };
+        responses: {
+            /** @description Accepted */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            /** @description The wrong account. For kind representative the message is "Please use a representative account that doesn't manage a profile yet." or "Please add your own name first." */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "Please log in with the candidate's own account.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description The link was used, replaced or cancelled, or is over 14 days old */
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 410,
+                     *       "message": "This link no longer works. Please ask for a new one.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    declineLink: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description The last part of the link */
+                    token: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Refused */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            /** @description The link was used, replaced or cancelled, or is over 14 days old */
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 410,
+                     *       "message": "This link no longer works. Please ask for a new one.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    listRepresentatives: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description At most 3, on page 1 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["Representative"][];
+                        meta: components["schemas"]["PageMeta"];
+                    };
+                };
+            };
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["OnlyCandidate"];
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    inviteRepresentative: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    role: components["schemas"]["RepresentativeRole"];
+                };
+            };
+        };
+        responses: {
+            /** @description The link, which is shown only once */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        /** Format: uri */
+                        url: string;
+                        /** Format: date-time */
+                        expiresAt: string;
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["OnlyCandidate"];
+            /** @description There are already 3, counting open links and people who wait. Or the candidate has no name yet ("Please add your own name first.") or no profile yet ("There is no profile yet.") */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "You can have up to 3 representatives. Please remove one first.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    removeRepresentative: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The representative */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Removed */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["OnlyCandidate"];
+            /** @description The profile has no representative with this ID */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "message": "Representative not found.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    changeRepresentative: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The representative */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    role?: components["schemas"]["RepresentativeRole"];
+                    permissions?: components["schemas"]["RepresentativePermission"][];
+                };
+            };
+        };
+        responses: {
+            /** @description Changed */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Representative"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["OnlyCandidate"];
+            /** @description The profile has no representative with this ID */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "message": "Representative not found.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    confirmRepresentative: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The representative */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The representative has access */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["OnlyCandidate"];
+            /** @description The profile has no representative with this ID */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "message": "Representative not found.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description This person is not waiting, or there is no profile yet ("There is no profile yet.") */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "There is nothing to confirm.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    listProfileHistory: {
+        parameters: {
+            query?: {
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One page of changes */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["HistoryEntry"][];
+                        meta: components["schemas"]["PageMeta"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    searchCandidates: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description Each field at most once */
+                    filters?: components["schemas"]["SearchFilter"][];
+                    /** @default 1 */
+                    page?: number;
+                };
+            };
+        };
+        responses: {
+            /** @description One page of 20 cards, the newest profile first */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SearchResult"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            /** @description An unverified user sent another filter ("Please verify your identity first." or "The candidate must verify their identity first."), or the representative's role doesn't allow this */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "message": "You do not have permission to do this.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+            /** @description The photo storage does not answer */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "message": "Photos are not available right now. Please try again.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    getCandidate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The candidate, from a card */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description What this user may see */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CandidateProfile"];
+                };
+            };
+            401: components["responses"]["NotLoggedIn"];
+            /** @description Not verified ("Please verify your identity first." or "The candidate must verify their identity first."), or the representative's role doesn't allow this */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "message": "You do not have permission to do this.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            404: components["responses"]["NotAvailable"];
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+            /** @description The photo storage does not answer */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "message": "Photos are not available right now. Please try again.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    markNotInterested: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The candidate, from a card */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Saved, or it already was */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["NotLoggedIn"];
+            /** @description Not verified ("Please verify your identity first." or "The candidate must verify their identity first."), or the representative's role doesn't allow this */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "message": "You do not have permission to do this.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            404: components["responses"]["NotAvailable"];
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    undoNotInterested: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The candidate, from a card */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Removed, or there was none */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["NotLoggedIn"];
+            /** @description Not verified ("Please verify your identity first." or "The candidate must verify their identity first."), or the representative's role doesn't allow this */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "message": "You do not have permission to do this.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    addToShortlist: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The candidate, from a card */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Saved, or it already was */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["NotLoggedIn"];
+            /** @description Not verified ("Please verify your identity first." or "The candidate must verify their identity first."), or the representative's role doesn't allow this */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "message": "You do not have permission to do this.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            404: components["responses"]["NotAvailable"];
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    removeFromShortlist: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The candidate, from a card */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Removed, or there was none */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["NotLoggedIn"];
+            /** @description Not verified ("Please verify your identity first." or "The candidate must verify their identity first."), or the representative's role doesn't allow this */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "message": "You do not have permission to do this.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    listRecommendations: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Every card of today, the best first, on page 1 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["RecommendedCard"][];
+                        /** @description True when the list is empty because nobody can find the user's own profile: it is not approved yet, or it is hidden */
+                        profileNotLive: boolean;
+                        meta: components["schemas"]["PageMeta"];
+                    };
+                };
+            };
+            401: components["responses"]["NotLoggedIn"];
+            /** @description Not verified ("Please verify your identity first." or "The candidate must verify their identity first."), or the representative's role doesn't allow this */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "message": "You do not have permission to do this.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+            /** @description The photo storage does not answer */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "message": "Photos are not available right now. Please try again.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    listCloseMatches: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Every card of today, the best first, on page 1 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CloseMatchCard"][];
+                        /** @description True when the list is empty because the user's own profile is not live yet */
+                        profileNotLive: boolean;
+                        meta: components["schemas"]["PageMeta"];
+                    };
+                };
+            };
+            401: components["responses"]["NotLoggedIn"];
+            /** @description Not verified ("Please verify your identity first." or "The candidate must verify their identity first."), or the representative's role doesn't allow this */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "message": "You do not have permission to do this.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+            /** @description The photo storage does not answer */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "message": "Photos are not available right now. Please try again.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    listNotInterested: {
+        parameters: {
+            query?: {
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One page of 20 cards, newest first */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["NotInterestedCard"][];
+                        meta: components["schemas"]["PageMeta"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            /** @description Not verified ("Please verify your identity first." or "The candidate must verify their identity first."), or the representative's role doesn't allow this */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "message": "You do not have permission to do this.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+            /** @description The photo storage does not answer */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "message": "Photos are not available right now. Please try again.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    listShortlist: {
+        parameters: {
+            query?: {
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One page of 20 cards, newest first */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ShortlistCard"][];
+                        meta: components["schemas"]["PageMeta"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            /** @description Not verified ("Please verify your identity first." or "The candidate must verify their identity first."), or the representative's role doesn't allow this */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "message": "You do not have permission to do this.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+            /** @description The photo storage does not answer */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "message": "Photos are not available right now. Please try again.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    setPushToken: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @example ExponentPushToken[xxxxxxxxxxxxxxxxxxxxxx] */
+                    pushToken: string;
+                    /** @description The refresh token of this login */
+                    refreshToken: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Saved */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    checkWhatsAppWebhook: {
+        parameters: {
+            query: {
+                "hub.mode": string;
+                "hub.verify_token": string;
+                "hub.challenge": string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Repeats hub.challenge */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": string;
+                };
+            };
+            /** @description Not from Meta */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "message": "Not allowed.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    receiveWhatsAppMessage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": Record<string, never>;
+            };
+        };
+        responses: {
+            /** @description Received. The same answer whether or not a number was verified */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not from Meta */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "message": "Not allowed.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    recordEvents: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /**
+                     * Format: uuid
+                     * @description Only for website visitors. A random ID that the website creates after the visitor agrees to analytics, and deletes if they change their mind. Ignored when there is a token
+                     */
+                    guestId?: string;
+                    events: {
+                        /**
+                         * @example screen_viewed
+                         * @enum {string}
+                         */
+                        name: "app_opened" | "screen_viewed" | "action_done";
+                        /**
+                         * @description The screen or the action. Required for screen_viewed and action_done, and not allowed for app_opened. Never a name, an ID or text the user typed
+                         * @example home
+                         */
+                        detail?: string;
+                    }[];
+                };
+            };
+        };
+        responses: {
+            /** @description Received */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            /** @description The access token is wrong or expired, or there is neither a token nor a guest ID. With a token, refresh once and repeat the request */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 401,
+                     *       "message": "Please log in again.",
                      *       "errors": []
                      *     }
                      */
@@ -997,6 +7219,1146 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    getAdminMe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The logged-in admin */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * Format: email
+                         * @example omar@example.com
+                         */
+                        email: string;
+                        role: components["schemas"]["AdminRole"];
+                        /**
+                         * @description Everything this role may do
+                         * @example [
+                         *       "view_users"
+                         *     ]
+                         */
+                        permissions: components["schemas"]["AdminPermission"][];
+                    };
+                };
+            };
+            401: components["responses"]["AdminNotLoggedIn"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    listAdmins: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Every current admin */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["Admin"][];
+                        meta: components["schemas"]["PageMeta"];
+                    };
+                };
+            };
+            401: components["responses"]["AdminNotLoggedIn"];
+            403: components["responses"]["AdminNotAllowed"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    addAdmin: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /**
+                     * Format: email
+                     * @description Capital letters are changed to small ones
+                     * @example hafsa@example.com
+                     */
+                    email: string;
+                    role: components["schemas"]["AdminRole"];
+                };
+            };
+        };
+        responses: {
+            /** @description Added. They can log in now */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Admin"];
+                };
+            };
+            /** @description Something in the request is wrong, or this email already belongs to an admin. "errors" names each wrong field, and is empty when the body is not valid JSON */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "message": "Please check the details you entered.",
+                     *       "errors": [
+                     *         {
+                     *           "field": "email",
+                     *           "message": "This person is already an admin."
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            401: components["responses"]["AdminNotLoggedIn"];
+            403: components["responses"]["AdminNotAllowed"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    removeAdmin: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The admin's ID, from the list */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Removed */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["AdminNotLoggedIn"];
+            403: components["responses"]["AdminNotAllowed"];
+            404: components["responses"]["AdminNotFound"];
+            409: components["responses"]["OwnAdminAccount"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    changeAdminRole: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The admin's ID, from the list */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    role: components["schemas"]["AdminRole"];
+                };
+            };
+        };
+        responses: {
+            /** @description The admin with the new role */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Admin"];
+                };
+            };
+            /** @description The role is missing or unknown. "errors" is empty when the body is not valid JSON */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "message": "Please check the details you entered.",
+                     *       "errors": [
+                     *         {
+                     *           "field": "role",
+                     *           "message": "Please choose a role."
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            401: components["responses"]["AdminNotLoggedIn"];
+            403: components["responses"]["AdminNotAllowed"];
+            404: components["responses"]["AdminNotFound"];
+            409: components["responses"]["OwnAdminAccount"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    listAuditLog: {
+        parameters: {
+            query?: {
+                page?: number;
+                /** @description Only actions by this admin */
+                adminId?: string;
+                action?: components["schemas"]["AuditAction"];
+                /** @description The first day to include, in UTC */
+                from?: string;
+                /** @description The last day to include, in UTC */
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One page of entries */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AuditEntry"][];
+                        meta: components["schemas"]["PageMeta"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["AdminNotLoggedIn"];
+            403: components["responses"]["AdminNotAllowed"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    listSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Every setting */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["Setting"][];
+                        meta: components["schemas"]["PageMeta"];
+                    };
+                };
+            };
+            401: components["responses"]["AdminNotLoggedIn"];
+            403: components["responses"]["AdminNotAllowed"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    changeSetting: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The setting's key, from the list */
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /**
+                     * @description Always text. For open_markets, two-letter ISO 3166-1 codes in capitals, separated by commas. For max_mandatory_preferences and max_photos, a whole number from 1 to 20. For consent_reminder_days and document_reminder_days (M3-11), a whole number from 1 to 90. For min_match_score (M4-07), a whole number from 0 to 100. For daily_recommendations (M4-11), a whole number from 1 to 20
+                     * @example PK,GB
+                     */
+                    value: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Saved. The same answer if the value was already this one */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Setting"];
+                };
+            };
+            /** @description The value is empty or badly written */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "message": "Please check the details you entered.",
+                     *       "errors": [
+                     *         {
+                     *           "field": "value",
+                     *           "message": "Please enter at least one country code, such as PK,GB."
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            401: components["responses"]["AdminNotLoggedIn"];
+            403: components["responses"]["AdminNotAllowed"];
+            /** @description No setting has this key */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "message": "Setting not found.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    getAdminOptionList: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Which list */
+                list: components["schemas"]["OptionListName"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Every option, on page 1 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AdminOption"][];
+                        meta: components["schemas"]["PageMeta"];
+                    };
+                };
+            };
+            401: components["responses"]["AdminNotLoggedIn"];
+            403: components["responses"]["AdminNotAllowed"];
+            /** @description No list or option has this name or ID */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "message": "Not found.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    addOption: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Which list */
+                list: components["schemas"]["OptionListName"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @example Data analyst */
+                    name: string;
+                    /** Format: uuid */
+                    parentId?: string | null;
+                    /**
+                     * @description Lower comes first. Options with the same position are sorted by name
+                     * @default 100
+                     */
+                    position?: number;
+                };
+            };
+        };
+        responses: {
+            /** @description Added */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminOption"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["AdminNotLoggedIn"];
+            403: components["responses"]["AdminNotAllowed"];
+            /** @description No list or option has this name or ID */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "message": "Not found.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description The name is already used in the same place */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "This option already exists.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    changeOption: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The option */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    name?: string;
+                    position?: number;
+                    hidden?: boolean;
+                };
+            };
+        };
+        responses: {
+            /** @description Changed */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminOption"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["AdminNotLoggedIn"];
+            403: components["responses"]["AdminNotAllowed"];
+            /** @description No list or option has this name or ID */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "message": "Not found.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description The name is already used in the same place */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "This option already exists.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    getAdminHome: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The counts */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description Null without the permission review_identity
+                         * @example 3
+                         */
+                        identityChecks: number | null;
+                        /**
+                         * @description New profiles. Null without the permission review_profiles
+                         * @example 2
+                         */
+                        profileReviews: number | null;
+                        /**
+                         * @description Waiting photos, texts and main photos. Null without the permission review_profiles
+                         * @example 0
+                         */
+                        editReviews: number | null;
+                    };
+                };
+            };
+            401: components["responses"]["AdminNotLoggedIn"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    listIdentityChecks: {
+        parameters: {
+            query?: {
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One page of checks */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["IdentityCheckItem"][];
+                        meta: components["schemas"]["PageMeta"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["AdminNotLoggedIn"];
+            403: components["responses"]["AdminNotAllowed"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    getIdentityCheck: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description What was sent */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IdentityCheck"];
+                };
+            };
+            401: components["responses"]["AdminNotLoggedIn"];
+            403: components["responses"]["AdminNotAllowed"];
+            /** @description There is no such check */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "message": "Check not found.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Another admin decided first */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "This was already decided.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+            /** @description Something this needs is not set up or does not answer */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "message": "This is not available right now. Please try again.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    approveIdentityCheck: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /**
+                     * @description Spaces and hyphens make no difference
+                     * @example 00000-0000000-0
+                     */
+                    documentNumber: string;
+                    /**
+                     * Format: date
+                     * @description Needed unless noExpiry is true
+                     * @example 2031-05-31
+                     */
+                    expiresOn?: string | null;
+                    /**
+                     * @description True for a document without an expiry date, such as a lifetime CNIC
+                     * @default false
+                     */
+                    noExpiry?: boolean;
+                };
+            };
+        };
+        responses: {
+            /** @description Approved */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Something is wrong, or the document has expired */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "message": "Please check the details you entered.",
+                     *       "errors": [
+                     *         {
+                     *           "field": "expiresOn",
+                     *           "message": "This document has expired. Please reject it."
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            401: components["responses"]["AdminNotLoggedIn"];
+            403: components["responses"]["AdminNotAllowed"];
+            /** @description There is no such check */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "message": "Check not found.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description The same document belongs to another verified profile, or another admin decided first ("This was already decided.") */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "This document is already used by another profile.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+            /** @description Something this needs is not set up or does not answer */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "message": "This is not available right now. Please try again.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    rejectIdentityCheck: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    reason: components["schemas"]["IdentityRejectReason"];
+                };
+            };
+        };
+        responses: {
+            /** @description Rejected */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["AdminNotLoggedIn"];
+            403: components["responses"]["AdminNotAllowed"];
+            /** @description There is no such check */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "message": "Check not found.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Another admin decided first */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "This was already decided.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    listProfileReviews: {
+        parameters: {
+            query?: {
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One page of reviews */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ProfileReviewItem"][];
+                        meta: components["schemas"]["PageMeta"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["AdminNotLoggedIn"];
+            403: components["responses"]["AdminNotAllowed"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    getProfileReview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description What must be judged */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProfileReview"];
+                };
+            };
+            401: components["responses"]["AdminNotLoggedIn"];
+            403: components["responses"]["AdminNotAllowed"];
+            /** @description There is no such review, or it was already decided */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "message": "Review not found.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+            /** @description Something this needs is not set up or does not answer */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "message": "This is not available right now. Please try again.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    approveProfileReview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description The version from the review that you looked at */
+                    version: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Approved */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["AdminNotLoggedIn"];
+            403: components["responses"]["AdminNotAllowed"];
+            /** @description There is no such review */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "message": "Review not found.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description The profile changed after you opened it, another admin decided first ("This was already decided."), or an answer was emptied while the profile waited ("This profile is not complete. Please reject it.") */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "This profile has changed. Please look at it again.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    rejectProfileReview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    reasons: components["schemas"]["ProfileRejectReason"][];
+                    /** @description Shown to the user. Needed when the reasons have other */
+                    note?: string | null;
+                };
+            };
+        };
+        responses: {
+            /** @description Rejected */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["AdminNotLoggedIn"];
+            403: components["responses"]["AdminNotAllowed"];
+            /** @description There is no such review */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "message": "Review not found.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Another admin decided first */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "This was already decided.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    searchUsers: {
+        parameters: {
+            query: {
+                /** @description Part of a name or email, or the whole ID of an account or candidate */
+                search: string;
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One page of users */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AdminUserItem"][];
+                        meta: components["schemas"]["PageMeta"];
+                    };
+                };
+            };
+            /** @description The search is too short, or the page is wrong */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "message": "Please check the details you entered.",
+                     *       "errors": [
+                     *         {
+                     *           "field": "search",
+                     *           "message": "Please enter at least 3 characters."
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            401: components["responses"]["AdminNotLoggedIn"];
+            403: components["responses"]["AdminNotAllowed"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    getUser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The ID of the account */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Basic information */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminUser"];
+                };
+            };
+            401: components["responses"]["AdminNotLoggedIn"];
+            403: components["responses"]["AdminNotAllowed"];
+            /** @description No account has this ID */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "message": "User not found.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
             };
             500: components["responses"]["ServerError"];
         };

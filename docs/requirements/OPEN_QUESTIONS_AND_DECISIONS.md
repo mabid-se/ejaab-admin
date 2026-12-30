@@ -3,7 +3,7 @@
 # Open Questions & Decisions Log
 
 **Project:** Ejaab (ejaab.app): Global Muslim Matrimonial Platform
-**Last updated:** 2026-12-29 · verification and approval details (DEC-194 to DEC-197), milestone workflow (DEC-198)
+**Last updated:** 2026-12-31 · mobile API calls (DEC-199), search and matching details (DEC-200 to DEC-202)
 
 Legend:
 - **Confirmed**: approved by the product owner. Changes require explicit discussion.
@@ -132,7 +132,7 @@ The Dependencies column records links at the time of each decision; some questio
 | DEC-128 | Guest tracking | "Guests" means visitors to the website (ejaab.app). Guest activity tracking starts when the marketing website launches; in the mobile apps, tracking applies to signed-up users | Product owner decision | DEC-119, DEC-126, DEC-001 | S10 Q-guests |
 | DEC-130 | MVP success metrics | Verified profiles; accepted connections; users active after 30 days; "Found my match" reports | Measures trust, engagement and outcomes | DEC-059 | S10 Q83 |
 | DEC-132 | Non-functional targets | The targets in `NON_FUNCTIONAL_REQUIREMENTS.md` (e.g. 2-second screen loads, 2-second message delivery, 99.5% monthly availability, 10,000 users / 1,000 concurrent at launch) are the approved starting values, to be refined during technical design (P0) | Clear, testable quality bar | NON_FUNCTIONAL_REQUIREMENTS | S11 |
-| DEC-133 | Admin permission matrix | The permission matrix in `ADMIN_DASHBOARD.md` is approved as the starting configuration (e.g. bans and suspensions need Senior Moderator or above; Support sees no ID documents or chats). Super Admin can adjust it **Support archive access removed (DEC-178).** | Least privilege with clear escalation | DEC-103, DEC-104, DEC-124 | S11 |
+| DEC-133 | Admin permission matrix | The permission matrix in `ADMIN_DASHBOARD.md` is approved as the starting configuration (e.g. bans and suspensions need Senior Moderator or above; Support sees no ID documents or chats). Changing it takes a code change and a release (owner, 2026-12-27) **Support archive access removed (DEC-178).** | Least privilege with clear escalation | DEC-103, DEC-104, DEC-124 | S11 |
 | DEC-134 | Relocation scope | The relocation preference applies whenever the two candidates live in different cities, whether in the same country or different countries. The optional country restriction still applies for cross-border moves | Many people won't move even within their own country | DEC-022, DEC-039 | S11 |
 | DEC-135 | Smoking options | *Never / Occasionally / Regularly / Trying to quit*. Matchable at all preference levels | Common dealbreaker | DEC-006 | S11 |
 | DEC-136 | Data breach response plan | A written plan (`DATA_BREACH_RESPONSE_PLAN.md`) is in place before launch: contain, assess, notify the regulator within 72 hours where GDPR/UK GDPR applies, tell users when risk is high, fix, record and review. Reviewed by a lawyer before launch | Legal duty and user trust | DEC-127, OQ-007 | S11 |
@@ -160,6 +160,8 @@ The Dependencies column records links at the time of each decision; some questio
 | DEC-196 | ID document expiry | The officer enters the expiry date. The user is reminded once, 30 days before (admin-configurable, 1 to 90). On expiry the profile is hidden until a new document is verified, unless one already waits for an officer | No sudden surprise; nobody stays live with an expired ID | DEC-097, DEC-098 | M3 specs 2026-12-29 |
 | DEC-197 | Final ID rejections | Under 18, a fake document and an ID that another candidate profile already uses are final. After any other rejection the user can send again. Two candidate profiles can't use the same ID | Honest mistakes can be fixed; one person, one profile | DEC-068, DEC-080, DEC-096 | M3 specs 2026-12-29 |
 | DEC-198 | Milestone workflow | In every project, one session drafts the specs of a whole milestone and the owner approves them together. Then each slice is built in its own session, on its own branch, and pushed when every check passes. The owner opens one pull request per milestone. **Mockup slices are separate:** one at a time with the owner. An app starts a slice only when the same slice is done in `ejaab-api` | Fewer interruptions for the owner; designs still get their feedback | DEC-157, DEC-192 | Owner 2026-12-29 |
+| DEC-199 | Mobile API calls | The mobile app calls the Go API directly, without a tRPC server of its own. Web and admin keep their tRPC routes (DEC-190) | No extra server to host for a release; the API sees each user's own internet address, which the login limit and approximate location need | DEC-139, DEC-190 | Owner 2026-12-31 |
+| DEC-200 | Search and visibility details | Someone who hides or did not answer a filtered question is not in the results. Unverified users can filter only on age, country, city and profession. Each candidate has one list of selected people for all fields and photos, at most 100 | A filter must not reveal a hidden answer; blurred cards must not reveal more than they show | DEC-053, DEC-054, DEC-088 | M4 specs 2026-12-30 |
 
 ---
 

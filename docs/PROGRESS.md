@@ -15,5 +15,6 @@ These need nothing from the API beyond `/health`, so they can start now:
 
 ## Waiting
 
-- **M1-13** Admin login: its endpoints are now in `openapi.yaml`, and so is logout (`POST /api/v1/admin/auth/logout`), so it can start after M1-02 and M1-04
-- **M3** Verification and approval: comes after M1 and M2 here. Its endpoints are in `openapi.yaml`. Each slice waits for the same slice in `ejaab-api`; the order in `docs/milestones/` already matches its order
+The API has finished everything that M1, M2 and M3 need here, except M3-07 (2026-12-31).
+
+- **M3-07** Automatic edit checks: waits for the same slice in `ejaab-api`, which needs Docker (owner)
