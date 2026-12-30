@@ -33,7 +33,7 @@
 
 ## Acceptance criteria
 
-AC-ADM-004, AC-ADM-005.
+AC-ADM-005, and AC-ADM-004 with the open markets setting: the daily invitation limit that it names comes with M5.
 
 ## Owner needs to provide
 
