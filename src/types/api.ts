@@ -258,6 +258,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/account/notifications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read which notifications you get
+         * @description For logged-in users. (M6-11)
+         */
+        get: operations["getNotificationSettings"];
+        /**
+         * Choose which notifications you get
+         * @description For logged-in users, for their own account. It also counts for the emails that replace a notification. (M6-11)
+         */
+        put: operations["setNotificationSettings"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/option-lists/{list}": {
         parameters: {
             query?: never;
@@ -624,6 +648,66 @@ export interface paths {
          * @description Only for the candidate, never for a representative. (M2-15)
          */
         put: operations["setNamePrivacy"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/privacy/chat": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Switch read receipts and online status on or off
+         * @description Only for the candidate, never for a representative. It counts for the whole side. (M6-02, M6-03)
+         */
+        put: operations["setChatPrivacy"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/privacy/visibility": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Hide your profile, or show it again
+         * @description Only for the candidate, never for a representative. Connections still see a hidden profile. Also used to come back after "Found my match". (M5-09, M5-10)
+         */
+        put: operations["setProfileVisibility"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/found-match": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Say that you found your match
+         * @description Only for the candidate, never for a representative. Hides the profile and closes all pending invitations. Send it again to change the answers. (M5-10)
+         */
+        put: operations["setFoundMatch"];
         post?: never;
         delete?: never;
         options?: never;
@@ -1437,6 +1521,482 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/invitations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Invite someone
+         * @description A representative needs the permission send_invitations. The person gets a general notification. (M5-01 to M5-04)
+         */
+        post: operations["sendInvitation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invitations/sent": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the invitations you sent
+         * @description Accepted invitations are in the connections, and withdrawn ones only in the history. A representative needs the permission send_invitations. (M5-01, M5-02)
+         */
+        get: operations["listSentInvitations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invitations/received": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the invitations you received
+         * @description Only pending ones, and those closed because the sender found a match. Senders who are not available now are left out. A representative needs the permission send_invitations. (M5-01)
+         */
+        get: operations["listReceivedInvitations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invitations/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * See who did what with invitations and connections
+         * @description What the other side did is only shown when they sent or accepted an invitation. A representative needs the permission send_invitations, and does not see whom the candidate blocked or hid from. (M5-11)
+         */
+        get: operations["listInvitationHistory"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invitations/{id}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The invitation */
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Accept an invitation
+         * @description Only for the candidate, never for a representative. Both are connected at once. (M5-04)
+         */
+        post: operations["acceptInvitation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invitations/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The invitation */
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Reject an invitation
+         * @description Only for the candidate, never for a representative. The sender is not told, and no longer finds this candidate. (M5-04, M5-05)
+         */
+        post: operations["rejectInvitation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invitations/{id}/withdraw": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The invitation */
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Withdraw an invitation you sent
+         * @description A representative needs the permission send_invitations. It still counts for the daily limit. (M5-04)
+         */
+        post: operations["withdrawInvitation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/connections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List your connections
+         * @description Ended connections are left out. A representative needs the permission send_invitations. (M5-04)
+         */
+        get: operations["listConnections"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/connections/{id}/end": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The connection */
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * End a connection
+         * @description Only for the candidate, also when not verified. The other person is not told, and no longer finds this candidate. (M5-08)
+         */
+        post: operations["endConnection"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/chats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List your chats
+         * @description A chat exists from the moment an invitation is accepted, and stays after the connection ended. The newest activity is first. A representative needs the permission read_conversations, and both must be verified. The candidate reads without verification. (M6-01, M6-04, M6-08)
+         */
+        get: operations["listChats"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/chats/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The chat */
+                id: string;
+            };
+            cookie?: never;
+        };
+        /**
+         * Read one chat
+         * @description For everyone who may read it. (M6-01)
+         */
+        get: operations["getChat"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/chats/{id}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The chat */
+                id: string;
+            };
+            cookie?: never;
+        };
+        /**
+         * Read the messages of a chat
+         * @description The newest first, up to 50. Fewer than 50 means that there are no older ones. Links to images work for 15 minutes. (M6-01)
+         */
+        get: operations["listMessages"];
+        put?: never;
+        /**
+         * Send a message
+         * @description Both sides must be connected, and the sender verified. A representative needs the permission send_messages. The app makes a random "id" for each message and sends the same one when it tries again, so a message is never saved twice. (M6-01, M6-04, M6-05)
+         */
+        post: operations["sendMessage"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/chats/{id}/messages/{messageId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The chat */
+                id: string;
+                /** @description The message */
+                messageId: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Edit your own message
+         * @description Only for the account that sent it, until "editableUntil". Images can't be edited. (M6-07)
+         */
+        patch: operations["editMessage"];
+        trace?: never;
+    };
+    "/api/v1/chats/{id}/images/{messageId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The chat */
+                id: string;
+                /** @description A random ID that the app makes for this message */
+                messageId: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Send an image
+         * @description Not built yet: it comes after the other chat endpoints. The body is the picture itself: an upright JPEG of at most 2048 pixels and 3 MB, at least 400 pixels wide and high. It is checked first, which can take 30 seconds. The other side gets it only when it is delivered. The same rules as for sending a message. (M6-06)
+         */
+        put: operations["sendChatImage"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/chats/{id}/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The chat */
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Say that messages were read
+         * @description For everyone who may read the chat. Send the newest message on the screen: all earlier ones are read too. The other side only sees it when the candidate reads. The phones of this account get chat_changed, because the unread number is new. Loading chats or messages, or getting them over the live connection, already counts as delivered. (M6-02)
+         */
+        post: operations["markChatRead"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/chats/{id}/archive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The chat */
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Archive a chat
+         * @description Only for your own inbox. Nobody else notices. A new message brings the chat back. (M6-08)
+         */
+        put: operations["archiveChat"];
+        post?: never;
+        /**
+         * Take a chat out of the archive
+         * @description Only for your own inbox. (M6-08)
+         */
+        delete: operations["unarchiveChat"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/live": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Open the live connection
+         * @description A WebSocket, with the access token in the Authorization header. Every text that arrives is a LiveEvent in JSON. The server closes it when the access token expires (15 minutes): refresh the token and connect again. After each new connection, load the chats and the open chat again. Close it when the app goes to the background, or no push notifications arrive. The app sends only one thing here, at most every 3 seconds while someone types: {"type":"typing","chatId":"..."}. More than 10 messages in one second close the connection. (M6-01, M6-03)
+         */
+        get: operations["openLive"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/candidates/{id}/block": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The candidate */
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Block someone
+         * @description Only for the candidate, also when not verified. Neither finds the other any more, and a connection or pending invitation ends. The person is not told. (M5-08)
+         */
+        put: operations["blockCandidate"];
+        post?: never;
+        /**
+         * Unblock someone
+         * @description Only for the candidate. A connection that ended does not come back. (M5-08)
+         */
+        delete: operations["unblockCandidate"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/candidates/{id}/hide": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The candidate */
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Hide your profile from one person
+         * @description Only for the candidate, also when not verified. Pending invitations between them end. The person is not told. (M5-08)
+         */
+        put: operations["hideFromCandidate"];
+        post?: never;
+        /**
+         * Show your profile to this person again
+         * @description Only for the candidate. (M5-08)
+         */
+        delete: operations["showToCandidate"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/blocked": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the people you blocked
+         * @description Only for the candidate, also when not verified. (M5-08)
+         */
+        get: operations["listBlocked"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/hidden-from": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the people you hide from
+         * @description Only for the candidate, also when not verified. (M5-08)
+         */
+        get: operations["listHiddenFrom"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/push-token": {
         parameters: {
             query?: never;
@@ -1447,7 +2007,7 @@ export interface paths {
         get?: never;
         /**
          * Register this phone for notifications
-         * @description For logged-in users. Send it after each login, and when Expo gives the phone a new token. Logging out ends the notifications by itself. Every notification has a "type" in its data: profile_changed, representative_waiting, access_changed, consent_reminder, review_updated or document_expiry. (M2-23)
+         * @description For logged-in users. Send it after each login, and when Expo gives the phone a new token. Logging out ends the notifications by itself. Every notification has a "type" in its data: profile_changed, representative_waiting, access_changed, consent_reminder, review_updated, document_expiry, invitation_received, invitation_accepted, invitation_reminder or message_received. (M2-23, M5, M6-11)
          */
         put: operations["setPushToken"];
         post?: never;
@@ -1976,6 +2536,95 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/chat-images": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the chat images that wait
+         * @description Needs the permission review_profiles. Oldest first, 50 on each page. (M6-06)
+         */
+        get: operations["listChatImages"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/chat-images/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The image */
+                id: string;
+            };
+            cookie?: never;
+        };
+        /**
+         * Open one chat image
+         * @description Needs the permission review_profiles. Shows only the image, never the chat or the people. Every view is written to the audit log. The link works for 15 minutes. (M6-06)
+         */
+        get: operations["getChatImage"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/chat-images/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The image */
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Deliver a chat image
+         * @description Needs the permission review_profiles. It is not delivered when the chat was closed while it waited. (M6-06)
+         */
+        post: operations["approveChatImage"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/chat-images/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The image */
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Reject a chat image
+         * @description Needs the permission review_profiles. Only the side of the sender sees that it was not delivered. (M6-06)
+         */
+        post: operations["rejectChatImage"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/users": {
         parameters: {
             query?: never;
@@ -2327,6 +2976,7 @@ export interface components {
             photo: components["schemas"]["ShownPhoto"] | null;
             /** @description Whether the person is in the user's shortlist (M4-14) */
             shortlisted: boolean;
+            relation: components["schemas"]["Relation"];
         };
         /** @description Ready sentences in English. There is never a score (M4-09, M4-10) */
         Explanation: {
@@ -2433,6 +3083,225 @@ export interface components {
             photos: components["schemas"]["ShownPhoto"][];
             /** @description Whether the person is in the user's shortlist (M4-14) */
             shortlisted: boolean;
+            relation: components["schemas"]["Relation"];
+            /** @description Whether sending an invitation would work, apart from the daily limit and a representative's permission. There is never a reason (M5-01) */
+            canInvite: boolean;
+            chatReaders: components["schemas"]["ChatReaders"];
+            /** @description Null when there is no number or this user may not see it. Say "Not verified" when verified is false (M5-12) */
+            phone: {
+                /** @example +923001234567 */
+                number: string;
+                verified: boolean;
+            } | null;
+        };
+        /**
+         * @description What there is between the two people now: a pending invitation from this user (invited) or to this user (invitation_received), or a connection (M5-01, M5-04)
+         * @enum {string}
+         */
+        Relation: "none" | "invited" | "invitation_received" | "connected";
+        /** @description Who else can read the chats of this person. Show it before the user invites or accepts, and in the chat. Empty for nobody. When it changes, chat_changed arrives over /api/v1/live (M5-04, M6-09) */
+        ChatReaders: ("wali" | "representative")[];
+        /** @description The representative who sent it. Null for the candidate */
+        InvitationSender: {
+            /**
+             * @description Only the first name when the other side sent it
+             * @example Farhan
+             */
+            name: string;
+            relationship: components["schemas"]["Relationship"];
+        } | null;
+        SentInvitation: {
+            /** Format: uuid */
+            id: string;
+            /**
+             * @description unavailable: show "This profile is no longer available to you." The reason is never given. closed: show "This candidate is no longer looking."
+             * @enum {string}
+             */
+            status: "pending" | "expired" | "unavailable" | "closed";
+            /** @description Null when unavailable or closed */
+            candidate: components["schemas"]["Card"] | null;
+            sentBy: components["schemas"]["InvitationSender"];
+            /** Format: date-time */
+            sentAt: string;
+            note: string | null;
+        };
+        ReceivedInvitation: {
+            /** Format: uuid */
+            id: string;
+            /**
+             * @description closed: show "This candidate is no longer looking."
+             * @enum {string}
+             */
+            status: "pending" | "closed";
+            /** @description Null when closed */
+            candidate: components["schemas"]["Card"] | null;
+            sentBy: components["schemas"]["InvitationSender"];
+            /** Format: date-time */
+            sentAt: string;
+            note: string | null;
+            chatReaders: components["schemas"]["ChatReaders"];
+        };
+        Connection: {
+            /** Format: uuid */
+            id: string;
+            /**
+             * Format: uuid
+             * @description The chat with this person (M6-01)
+             */
+            chatId: string;
+            candidate: components["schemas"]["Card"];
+            /** Format: date-time */
+            connectedAt: string;
+        };
+        Chat: {
+            /**
+             * Format: uuid
+             * @description Stays the same when two people connect again later
+             */
+            id: string;
+            /**
+             * @description Paused means that the other person is temporarily unavailable. Ended never says who ended it. Messages can always be read, and sent only when open (M6-01, M6-10)
+             * @enum {string}
+             */
+            status: "open" | "paused" | "ended" | "deleted";
+            /**
+             * @description The first name of the other person, or "Deleted member"
+             * @example Hafsa
+             */
+            name: string;
+            /** @description Null when this user can't open the profile now. A representative needs the permission browse for it */
+            candidate: components["schemas"]["Card"] | null;
+            chatReaders: components["schemas"]["ChatReaders"];
+            /** @description Whether this user can send a message now (M6-04) */
+            canSend: boolean;
+            presence: components["schemas"]["Presence"];
+            /** @description Null before the first message */
+            lastMessage: components["schemas"]["Message"] | null;
+            /**
+             * @description Messages from the other side that this account has not read
+             * @example 2
+             */
+            unread: number;
+            /** @description Only for this account (M6-08) */
+            archived: boolean;
+        };
+        /** @description Null when it is not shown, for example because the other person switched it off or the chat is not open. Nothing says why (M6-03) */
+        Presence: {
+            online: boolean;
+            /**
+             * Format: date-time
+             * @description Null while online, or when never seen
+             */
+            lastSeenAt: string | null;
+        } | null;
+        Message: {
+            /** Format: uuid */
+            id: string;
+            /** @description From this user's side, so from the candidate or one of the representatives */
+            mine: boolean;
+            /** @description From this account */
+            sentByMe: boolean;
+            sentBy: components["schemas"]["InvitationSender"];
+            /**
+             * @description Null for an image
+             * @example Assalamu alaikum
+             */
+            text: string | null;
+            image: components["schemas"]["ChatImage"];
+            /** Format: date-time */
+            sentAt: string;
+            /**
+             * @description Null for messages from the other side. Never read while one of the two has switched read receipts off (M6-02)
+             * @enum {string|null}
+             */
+            receipt: "sent" | "delivered" | "read" | null;
+            edited: boolean;
+            /**
+             * Format: date-time
+             * @description Null when this account can't edit it. It can become earlier when the other person opens the message (M6-07)
+             */
+            editableUntil: string | null;
+        };
+        /** @description Null for a text (M6-06) */
+        ChatImage: {
+            /** @description Works for 15 minutes. Null when rejected */
+            url: string | null;
+            /**
+             * @description The other side only ever gets delivered
+             * @enum {string}
+             */
+            status: "delivered" | "in_review" | "rejected";
+        } | null;
+        /** @description What arrives over /api/v1/live. Ignore a type that you don't know. message and message_changed have "message". receipts has "messageId" and "receipt": your own messages up to this one are now delivered or read. presence has "presence". typing has "sentBy"; hide it after 5 seconds. chat_changed means: load this chat again, for example because it ended or because others can read along now (M6) */
+        LiveEvent: {
+            /** @enum {string} */
+            type: "message" | "message_changed" | "receipts" | "presence" | "typing" | "chat_changed";
+            /** Format: uuid */
+            chatId: string;
+            message?: components["schemas"]["Message"];
+            /** Format: uuid */
+            messageId?: string;
+            /** @enum {string} */
+            receipt?: "delivered" | "read";
+            presence?: components["schemas"]["Presence"];
+            sentBy?: components["schemas"]["InvitationSender"];
+        };
+        /** @description Both are on at first */
+        ChatPrivacy: {
+            /** @description Off also hides when the other person has read your messages (M6-02) */
+            readReceipts: boolean;
+            /** @description Off hides online, last seen and typing from others (M6-03) */
+            onlineStatus: boolean;
+        };
+        /** @description All are on at first. News about verification, the profile, the ID document and representatives always arrives (M6-11) */
+        NotificationSettings: {
+            messages: boolean;
+            invitations: boolean;
+            reminders: boolean;
+        };
+        ChatImageItem: {
+            /** Format: uuid */
+            id: string;
+            /** Format: date-time */
+            sentAt: string;
+        };
+        ChatImageCheck: {
+            /** Format: uuid */
+            id: string;
+            url: string;
+            /** Format: date-time */
+            sentAt: string;
+        };
+        /** @description Someone whom the user blocked or hides from (M5-08) */
+        ExcludedPerson: {
+            /**
+             * Format: uuid
+             * @description The candidate
+             */
+            id: string;
+            /** @example Bilal */
+            firstName: string;
+            /** Format: date-time */
+            at: string;
+        };
+        InvitationHistoryEntry: {
+            /** Format: date-time */
+            at: string;
+            /** @enum {string} */
+            action: "invitation_sent" | "invitation_received" | "invitation_accepted" | "invitation_rejected" | "invitation_withdrawn" | "invitation_expired" | "invitation_closed" | "connection_ended" | "blocked" | "unblocked" | "hidden_from" | "shown_to";
+            /** @description Someone of this user's side. Null for the other side or the system */
+            by: {
+                /** @example Farhan Ahmed */
+                name: string;
+                isCandidate: boolean;
+            } | null;
+            /** @description The other person. Null when they are not available to this user any more, except in blocked, unblocked, hidden_from and shown_to */
+            candidate: {
+                /** Format: uuid */
+                id: string;
+                /** @example Hafsa */
+                firstName: string;
+            } | null;
         };
         /**
          * @description meets_mandatory is the default: only people who meet my Mandatory preferences
@@ -2486,6 +3355,17 @@ export interface components {
             smoking?: components["schemas"]["Visibility"];
         };
         Privacy: {
+            chat: components["schemas"]["ChatPrivacy"];
+            /**
+             * @description found_match hides the profile too (M5-09, M5-10)
+             * @enum {string}
+             */
+            profileVisibility: "discoverable" | "hidden" | "found_match";
+            /** @description Null unless the user found their match (M5-10) */
+            foundMatch: {
+                metOnEjaab: boolean | null;
+                storyConsent: boolean;
+            } | null;
             whoCanInvite: components["schemas"]["WhoCanInvite"];
             photos: components["schemas"]["PhotoPrivacy"];
             firstNameOnly: boolean;
@@ -2891,7 +3771,7 @@ export interface components {
          * @description More actions are added as features are built
          * @enum {string}
          */
-        AuditAction: "logged_in" | "admin_added" | "admin_role_changed" | "admin_removed" | "setting_changed" | "option_added" | "option_changed" | "identity_viewed" | "identity_approved" | "identity_rejected" | "selfie_viewed" | "profile_approved" | "profile_rejected" | "user_viewed";
+        AuditAction: "logged_in" | "admin_added" | "admin_role_changed" | "admin_removed" | "setting_changed" | "option_added" | "option_changed" | "identity_viewed" | "identity_approved" | "identity_rejected" | "selfie_viewed" | "profile_approved" | "profile_rejected" | "user_viewed" | "chat_image_viewed" | "chat_image_approved" | "chat_image_rejected";
         AuditEntry: {
             /** Format: uuid */
             id: string;
@@ -3184,6 +4064,54 @@ export interface components {
                  * @example {
                  *       "statusCode": 403,
                  *       "message": "Please verify your identity first.",
+                 *       "errors": []
+                 *     }
+                 */
+                "application/json": components["schemas"]["Error"];
+            };
+        };
+        /** @description Not verified ("Please verify your identity first." or "The candidate must verify their identity first."), or the representative's role doesn't allow this */
+        NotVerifiedOrNoPermission: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                /**
+                 * @example {
+                 *       "statusCode": 403,
+                 *       "message": "You do not have permission to do this.",
+                 *       "errors": []
+                 *     }
+                 */
+                "application/json": components["schemas"]["Error"];
+            };
+        };
+        /** @description Not a chat of this user */
+        ChatNotFound: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                /**
+                 * @example {
+                 *       "statusCode": 404,
+                 *       "message": "Chat not found.",
+                 *       "errors": []
+                 *     }
+                 */
+                "application/json": components["schemas"]["Error"];
+            };
+        };
+        /** @description The photo storage does not answer */
+        PhotosNotAvailable: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                /**
+                 * @example {
+                 *       "statusCode": 503,
+                 *       "message": "Photos are not available right now. Please try again.",
                  *       "errors": []
                  *     }
                  */
@@ -3853,6 +4781,53 @@ export interface operations {
             500: components["responses"]["ServerError"];
         };
     };
+    getNotificationSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The switches */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotificationSettings"];
+                };
+            };
+            401: components["responses"]["NotLoggedIn"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    setNotificationSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NotificationSettings"];
+            };
+        };
+        responses: {
+            /** @description Saved */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            500: components["responses"]["ServerError"];
+        };
+    };
     getOptionList: {
         parameters: {
             query?: never;
@@ -4496,6 +5471,115 @@ export interface operations {
                 content?: never;
             };
             400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["OnlyCandidate"];
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    setChatPrivacy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChatPrivacy"];
+            };
+        };
+        responses: {
+            /** @description Saved */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["OnlyCandidate"];
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    setProfileVisibility: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    visibility: "discoverable" | "hidden";
+                };
+            };
+        };
+        responses: {
+            /** @description Saved */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["OnlyCandidate"];
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    setFoundMatch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description Null when the user does not say */
+                    metOnEjaab?: boolean | null;
+                    /** @description Show this text next to it: "Ejaab may contact me about sharing our story. Nothing is published without asking me again." */
+                    storyConsent: boolean;
+                };
+            };
+        };
+        responses: {
+            /** @description Saved */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description storyConsent is missing, or true without having met on Ejaab */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "message": "Please check the details you entered.",
+                     *       "errors": [
+                     *         {
+                     *           "field": "storyConsent",
+                     *           "message": "This is only possible if you met on Ejaab."
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
             401: components["responses"]["NotLoggedIn"];
             403: components["responses"]["OnlyCandidate"];
             409: components["responses"]["NoProfile"];
@@ -6898,6 +7982,1190 @@ export interface operations {
             };
         };
     };
+    sendInvitation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: uuid */
+                    candidateId: string;
+                    /**
+                     * @description Up to 300 characters (M5-03)
+                     * @example Assalamu alaikum, we are a family from Lahore.
+                     */
+                    note?: string | null;
+                };
+            };
+        };
+        responses: {
+            /** @description Sent */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SentInvitation"];
+                };
+            };
+            /** @description The note is too long, or has contact details or a demand about caste or complexion */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "message": "Please check the details you entered.",
+                     *       "errors": [
+                     *         {
+                     *           "field": "note",
+                     *           "message": "Please remove contact details, such as phone numbers, emails and links."
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["NotVerifiedOrNoPermission"];
+            404: components["responses"]["NotAvailable"];
+            /** @description Also "Your profile must be live before you can send invitations.", "You have already invited this person.", "This person has already invited you.", "You are already connected with this person.", "You can invite the same person twice in 30 days. Please try again later." and "There is no profile yet." The message in the example never says why */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "You can't send an invitation to this person.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description The daily limit, which the candidate and the representatives share */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 429,
+                     *       "message": "You have sent all invitations for today. Please try again tomorrow.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["PhotosNotAvailable"];
+        };
+    };
+    listSentInvitations: {
+        parameters: {
+            query?: {
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One page of 20, newest first */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SentInvitation"][];
+                        /**
+                         * @description How many can still be sent today
+                         * @example 28
+                         */
+                        leftToday: number;
+                        meta: components["schemas"]["PageMeta"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["NotVerifiedOrNoPermission"];
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["PhotosNotAvailable"];
+        };
+    };
+    listReceivedInvitations: {
+        parameters: {
+            query?: {
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One page of 20, newest first */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ReceivedInvitation"][];
+                        meta: components["schemas"]["PageMeta"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["NotVerifiedOrNoPermission"];
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["PhotosNotAvailable"];
+        };
+    };
+    listInvitationHistory: {
+        parameters: {
+            query?: {
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One page of 50, newest first */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["InvitationHistoryEntry"][];
+                        meta: components["schemas"]["PageMeta"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["NotVerifiedOrNoPermission"];
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    acceptInvitation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The invitation */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Connected */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Connection"];
+                };
+            };
+            401: components["responses"]["NotLoggedIn"];
+            /** @description Not the candidate, or not verified ("Please verify your identity first.") */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "message": "Only the candidate can answer an invitation.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not this user's invitation ("Invitation not found."), or the other person is not available */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "message": "This profile is no longer available to you.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Answered, withdrawn, expired or closed already, or "There is no profile yet." */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "This invitation can no longer be changed.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["PhotosNotAvailable"];
+        };
+    };
+    rejectInvitation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The invitation */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Rejected */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["NotLoggedIn"];
+            /** @description Not the candidate, or not verified ("Please verify your identity first.") */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "message": "Only the candidate can answer an invitation.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not this user's invitation ("Invitation not found."), or the other person is not available */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "message": "This profile is no longer available to you.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Answered, withdrawn, expired or closed already, or "There is no profile yet." */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "This invitation can no longer be changed.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    withdrawInvitation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The invitation */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Withdrawn */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["NotVerifiedOrNoPermission"];
+            /** @description Not this user's invitation ("Invitation not found."), or the other person is not available */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "message": "This profile is no longer available to you.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Answered, withdrawn, expired or closed already, or "There is no profile yet." */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "This invitation can no longer be changed.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    listConnections: {
+        parameters: {
+            query?: {
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One page of 20, newest first */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["Connection"][];
+                        meta: components["schemas"]["PageMeta"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["NotVerifiedOrNoPermission"];
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["PhotosNotAvailable"];
+        };
+    };
+    endConnection: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The connection */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Ended, or it already was */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["OnlyCandidate"];
+            /** @description Not this user's connection */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "message": "Connection not found.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    listChats: {
+        parameters: {
+            query?: {
+                page?: number;
+                /** @description True for only the archived chats. They are left out otherwise */
+                archived?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One page of 20 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["Chat"][];
+                        meta: components["schemas"]["PageMeta"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["NotVerifiedOrNoPermission"];
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["PhotosNotAvailable"];
+        };
+    };
+    getChat: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The chat */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The chat, without its messages */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Chat"];
+                };
+            };
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["NotVerifiedOrNoPermission"];
+            404: components["responses"]["ChatNotFound"];
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["PhotosNotAvailable"];
+        };
+    };
+    listMessages: {
+        parameters: {
+            query?: {
+                /** @description A message. Only older ones are returned */
+                before?: string;
+            };
+            header?: never;
+            path: {
+                /** @description The chat */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The messages */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["Message"][];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["NotVerifiedOrNoPermission"];
+            /** @description Not a chat of this user, or the message in "before" is not in it ("Message not found.") */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "message": "Chat not found.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["PhotosNotAvailable"];
+        };
+    };
+    sendMessage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The chat */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: uuid */
+                    id: string;
+                    /** @example Assalamu alaikum */
+                    text: string;
+                };
+            };
+        };
+        responses: {
+            /** @description This message was already saved */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Message"];
+                };
+            };
+            /** @description Saved */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Message"];
+                };
+            };
+            /** @description The text is empty or too long ("Please write a message of up to 2,000 characters."), or it has a link, or the "id" was used for another message ("Please send the message again.") */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "message": "Please check the details you entered.",
+                     *       "errors": [
+                     *         {
+                     *           "field": "text",
+                     *           "message": "Please remove the link. Links are not allowed in chats."
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["NotVerifiedOrNoPermission"];
+            404: components["responses"]["ChatNotFound"];
+            /** @description The chat has ended or the other person is deleted ("This chat has ended."), the other person is not available now, or there is no profile yet ("There is no profile yet.") */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "This member is temporarily unavailable.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description More than 30 messages in a minute, or 1,000 in 24 hours ("You have sent too many messages today. Please try again later."). Edits count too */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 429,
+                     *       "message": "You are sending messages too fast. Please wait a moment.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    editMessage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The chat */
+                id: string;
+                /** @description The message */
+                messageId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @example Assalamu alaikum */
+                    text: string;
+                };
+            };
+        };
+        responses: {
+            /** @description The message as it is now */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Message"];
+                };
+            };
+            /** @description The text is empty or too long ("Please write a message of up to 2,000 characters."), or it has a link */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "message": "Please check the details you entered.",
+                     *       "errors": [
+                     *         {
+                     *           "field": "text",
+                     *           "message": "Please remove the link. Links are not allowed in chats."
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["NotVerifiedOrNoPermission"];
+            /** @description Not a chat of this user ("Chat not found."), or not a message that this user sent */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "message": "Message not found.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Too late, the chat has ended ("This chat has ended."), the other person is not available now ("This member is temporarily unavailable."), or there is no profile yet ("There is no profile yet.") */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "This message can no longer be edited.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description More than 30 messages in a minute, or 1,000 in 24 hours ("You have sent too many messages today. Please try again later."). Edits count too */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 429,
+                     *       "message": "You are sending messages too fast. Please wait a moment.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    sendChatImage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The chat */
+                id: string;
+                /** @description A random ID that the app makes for this message */
+                messageId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "image/jpeg": string;
+            };
+        };
+        responses: {
+            /** @description This image was already saved */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Message"];
+                };
+            };
+            /** @description Saved. Its "status" says whether it was delivered */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Message"];
+                };
+            };
+            /** @description Not a JPEG, or too big or too small */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "message": "Please check the details you entered.",
+                     *       "errors": [
+                     *         {
+                     *           "field": "image",
+                     *           "message": "Please choose a JPEG photo of up to 3 MB, at least 400 pixels wide and high."
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["NotVerifiedOrNoPermission"];
+            404: components["responses"]["ChatNotFound"];
+            /** @description The chat has ended or the other person is deleted ("This chat has ended."), the other person is not available now, or there is no profile yet ("There is no profile yet.") */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "This member is temporarily unavailable.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description 30 images in 24 hours */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 429,
+                     *       "message": "Too many images today. Please try again tomorrow.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["PhotosNotAvailable"];
+        };
+    };
+    markChatRead: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The chat */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: uuid */
+                    messageId: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Saved */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["NotVerifiedOrNoPermission"];
+            /** @description Not a chat of this user ("Chat not found."), or the message is not in it */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "message": "Message not found.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    archiveChat: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The chat */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Saved, or nothing changed */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["NotVerifiedOrNoPermission"];
+            404: components["responses"]["ChatNotFound"];
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    unarchiveChat: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The chat */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Saved, or nothing changed */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["NotVerifiedOrNoPermission"];
+            404: components["responses"]["ChatNotFound"];
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    openLive: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The connection is open */
+            101: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not a WebSocket request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "message": "The request could not be read.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            401: components["responses"]["NotLoggedIn"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    blockCandidate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The candidate */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Saved, or it already was */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["OnlyCandidate"];
+            404: components["responses"]["NotAvailable"];
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    unblockCandidate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The candidate */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Undone, or there was none */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["OnlyCandidate"];
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    hideFromCandidate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The candidate */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Saved, or it already was */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["OnlyCandidate"];
+            404: components["responses"]["NotAvailable"];
+            /** @description They are connected, or "There is no profile yet." */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "You are connected. Please end the connection first.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    showToCandidate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The candidate */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Undone, or there was none */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["OnlyCandidate"];
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    listBlocked: {
+        parameters: {
+            query?: {
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One page of 20, newest first */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ExcludedPerson"][];
+                        meta: components["schemas"]["PageMeta"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["OnlyCandidate"];
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    listHiddenFrom: {
+        parameters: {
+            query?: {
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One page of 20, newest first */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ExcludedPerson"][];
+                        meta: components["schemas"]["PageMeta"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["NotLoggedIn"];
+            403: components["responses"]["OnlyCandidate"];
+            409: components["responses"]["NoProfile"];
+            500: components["responses"]["ServerError"];
+        };
+    };
     setPushToken: {
         parameters: {
             query?: never;
@@ -7498,7 +9766,7 @@ export interface operations {
             content: {
                 "application/json": {
                     /**
-                     * @description Always text. For open_markets, two-letter ISO 3166-1 codes in capitals, separated by commas. For max_mandatory_preferences and max_photos, a whole number from 1 to 20. For consent_reminder_days and document_reminder_days (M3-11), a whole number from 1 to 90. For min_match_score (M4-07), a whole number from 0 to 100. For daily_recommendations (M4-11), a whole number from 1 to 20
+                     * @description Always text. For open_markets, two-letter ISO 3166-1 codes in capitals, separated by commas. For max_mandatory_preferences and max_photos, a whole number from 1 to 20. For consent_reminder_days and document_reminder_days (M3-11), a whole number from 1 to 90. For min_match_score (M4-07), a whole number from 0 to 100. For daily_recommendations (M4-11), a whole number from 1 to 20. For daily_invitations (M5-02), a whole number from 1 to 100. For invitation_reminder_days and invitation_second_reminder_days (M5-06), a whole number from 1 to 90. For invitation_expiry_days (M5-07), a whole number from 1 to 365
                      * @example PK,GB
                      */
                     value: string;
@@ -7758,6 +10026,11 @@ export interface operations {
                 };
                 content: {
                     "application/json": {
+                        /**
+                         * @description Waiting chat images. Null without the permission review_profiles (M6-06)
+                         * @example 0
+                         */
+                        chatImages: number | null;
                         /**
                          * @description Null without the permission review_identity
                          * @example 3
@@ -8245,6 +10518,190 @@ export interface operations {
                      * @example {
                      *       "statusCode": 404,
                      *       "message": "Review not found.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Another admin decided first */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "This was already decided.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    listChatImages: {
+        parameters: {
+            query?: {
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One page of images */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ChatImageItem"][];
+                        meta: components["schemas"]["PageMeta"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["AdminNotLoggedIn"];
+            403: components["responses"]["AdminNotAllowed"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    getChatImage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The image */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The image */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChatImageCheck"];
+                };
+            };
+            401: components["responses"]["AdminNotLoggedIn"];
+            403: components["responses"]["AdminNotAllowed"];
+            /** @description There is no such image, or it was already decided */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "message": "Image not found.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["PhotosNotAvailable"];
+        };
+    };
+    approveChatImage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The image */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Saved */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["AdminNotLoggedIn"];
+            403: components["responses"]["AdminNotAllowed"];
+            /** @description There is no such image */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "message": "Image not found.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Another admin decided first */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "message": "This was already decided.",
+                     *       "errors": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            500: components["responses"]["ServerError"];
+        };
+    };
+    rejectChatImage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The image */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Saved */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["AdminNotLoggedIn"];
+            403: components["responses"]["AdminNotAllowed"];
+            /** @description There is no such image */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "message": "Image not found.",
                      *       "errors": []
                      *     }
                      */
